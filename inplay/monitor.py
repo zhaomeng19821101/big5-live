@@ -480,12 +480,28 @@ TEAM_ALIAS = {
 }
 
 
+CLUB_TOKENS = {"fc", "afc", "cf", "sc", "ac", "club", "football"}
+
+
+def _canon_team(s):
+    """队名规范化：去符号/连接词 and、剥掉首尾俱乐部标记(FC/AFC/CF…)、再套别名。
+    2026-12-26 踩坑：payload 简称 'AFC Bournemouth' / 'Brighton'，Gamma 全称
+    'AFC Bournemouth' / 'Brighton & Hove Albion FC'（norm 后 'brighton and hove albion fc'），
+    旧逻辑直接 startswith 匹配不上 → 两场拿不到 prod_ref.goals → λ 为空 → 趋势大小球整块空。"""
+    t = " ".join(norm_name(s).split())
+    toks = [x for x in t.replace(" and ", " ").split() if x]
+    while toks and toks[0] in CLUB_TOKENS:
+        toks.pop(0)
+    while toks and toks[-1] in CLUB_TOKENS:
+        toks.pop()
+    out = " ".join(toks)
+    return TEAM_ALIAS.get(out, out)
+
+
 def _team_like(full, short):
-    """宽松队名匹配（生产 payload 用简称如 Chelsea / Ath Bilbao，Polymarket 用全称）。"""
-    sa = " ".join(norm_name(full).split())
-    sb = " ".join(norm_name(short).split())
-    sa = TEAM_ALIAS.get(sa, sa)
-    sb = TEAM_ALIAS.get(sb, sb)
+    """宽松队名匹配（生产 payload 用简称如 Chelsea / Ath Bilbao / AFC Bournemouth，Polymarket 用全称）。"""
+    sa = _canon_team(full)
+    sb = _canon_team(short)
     if not sa or not sb:
         return False
     return sa == sb or sa.startswith(sb + " ") or sb.startswith(sa + " ")

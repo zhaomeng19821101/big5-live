@@ -277,7 +277,8 @@ def http_get_json(url, timeout=10, tries=2):
             curl_extra = ["--ssl-no-revoke"] if sys.platform == "win32" else []
             r = subprocess.run(["curl", "-s", "--compressed"] + curl_extra + ["-m", str(int(timeout) + 6),
                                 "-A", UA, "-H", "Accept: application/json", url],
-                               capture_output=True, timeout=timeout + 10)
+                               capture_output=True, timeout=timeout + 10,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             if r.returncode == 0 and r.stdout.strip():
                 return json.loads(r.stdout.decode("utf-8"))
             last = "curl rc=%s" % r.returncode

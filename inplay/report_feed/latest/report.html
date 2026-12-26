@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比赛预测报告 · 英超节礼日七场 · 2026-12-26 13:42 版</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#16202b; --muted:#5c6b7a; --line:#e3e8ee;
+  --home:#c92a3a; --draw:#8a6d1f; --away:#1f5f9e; --accent:#0f6b5c; --warn:#b45309;
+  --soft:#f7f9fb;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.68 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 18px 64px}
+header.top{background:linear-gradient(135deg,#102a43,#1d4e6b);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:22px}
+header.top h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px}
+header.top .sub{opacity:.88;font-size:13.5px}
+header.top .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12.5px;opacity:.92}
+header.top .meta span{background:rgba(255,255,255,.12);padding:3px 10px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:0 1px 2px rgba(16,32,48,.04)}
+h2{font-size:19px;margin:4px 0 12px;padding-left:11px;border-left:4px solid var(--accent)}
+h3{font-size:15.5px;margin:18px 0 8px}
+p{margin:8px 0}
+.small{font-size:12.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;color:#334155;font-size:12.5px;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:#eef3f7;color:#3b5165;margin-right:6px;white-space:nowrap}
+.tag.red{background:#fdecee;color:#a3212f}.tag.green{background:#e7f5ef;color:#0f6b5c}.tag.amber{background:#fdf2df;color:#94560c}.tag.blue{background:#e9f1fb;color:#1c4f85}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kv{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.kv .v{font-size:15px;font-weight:650}
+.bar{height:9px;border-radius:6px;background:#e8edf2;overflow:hidden;display:flex;margin:4px 0 2px}
+.bar i{display:block;height:100%}
+.bar .h{background:var(--home)}.bar .d{background:#d8b24a}.bar .a{background:var(--away)}
+.hl{background:#fff8e1;border:1px solid #f0dfae;border-radius:10px;padding:10px 13px;font-size:13.5px;margin:10px 0}
+.note{background:#eef6f4;border-left:3px solid var(--accent);padding:9px 13px;border-radius:0 8px 8px 0;font-size:13.5px;margin:10px 0}
+.warn{background:#fff7ed;border-left:3px solid var(--warn);padding:9px 13px;border-radius:0 8px 8px 0;font-size:13.5px;margin:10px 0}
+.match{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0;background:var(--card)}
+.match>.hd{padding:16px 20px 12px;background:linear-gradient(90deg,#f7fafc,#eef4f8);border-bottom:1px solid var(--line)}
+.match>.hd h2{border:none;padding:0;margin:0 0 6px;font-size:18px}
+.match>.bd{padding:14px 20px 18px}
+.scoreline{font-weight:700;letter-spacing:.3px}
+.up{color:#0f6b5c;font-weight:650}.down{color:#a3212f;font-weight:650}
+footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.7}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr}table{font-size:12.5px}th,td{padding:6px 6px}.wrap{padding:14px 10px 40px}header.top{padding:18px}}
+@media print{body{background:#fff}.card,.match{box-shadow:none;break-inside:avoid}}
+
+pre{white-space:pre-wrap} .match .bd h3{border-bottom:1px dashed var(--line);padding-bottom:3px}
+pre{white-space:pre-wrap} .match .bd h3{border-bottom:1px dashed var(--line);padding-bottom:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>比赛预测报告 · 英超节礼日七场</h1>
+<div class="sub">2026-12-26 13:42 版（缓存修复后定版） ｜ 今晚上半夜 + 明天凌晨 · 五大联赛只有英超开赛 ｜ 数据源 big5-predictor <code>_payload.json</code></div>
+<div class="meta"><span>预测生成 2026-12-26 13:42:36 CST</span><span>赔率快照 12-26 12:35 CST（全市场 5 联赛）</span><span>训练 8 季 13,169 场</span><span>有价 54 场 / 待开盘 114 场</span><span>价值注通道已停用 → 不下注</span><span>伤停表缺失（英超 null）</span></div>
+</header>
+<div class="card">
+<h2>1. 七场结论速览</h2>
+<table><thead><tr><th>比赛（北京时间）</th><th>融合首选</th><th class="num">市场隐含</th><th>DC 首选</th><th>Elo-Poisson 首选</th><th>亚盘 市场 / 模型</th><th class="num">2.5 大 融合 / DC</th><th>系统建议</th></tr></thead><tbody>
+<tr><td><b>阿斯顿维拉 vs 利兹联</b><br><span class="small">12-26 20:30 北京时间</span></td><td><b>主胜 45.1%</b></td><td class="num">主胜 45.1%</td><td>主胜 44.2%</td><td>主胜 46.9%</td><td>主让 0.25 / 主让 0.25</td><td class="num">52.2% / 50.5%</td><td>不下注</td></tr>
+<tr><td><b>托特纳姆热刺 vs 伯恩茅斯</b><br><span class="small">12-26 23:00 北京时间</span></td><td><b>主胜 42.8%</b></td><td class="num">主胜 43.1%</td><td>主胜 39.5%</td><td>客胜 38.7%</td><td>主让 0.25 / 主让 0.25</td><td class="num">54.5% / 53.9%</td><td>不下注</td></tr>
+<tr><td><b>伊普斯维奇 vs 布伦特福德</b><br><span class="small">12-26 23:00 北京时间</span></td><td><b>客胜 58.3%</b></td><td class="num">客胜 58.3%</td><td>客胜 53.8%</td><td>客胜 57.6%</td><td>客让 0.75 / 客让 0.75</td><td class="num">59.7% / 57.8%</td><td>不下注</td></tr>
+<tr><td><b>富勒姆 vs 布莱顿</b><br><span class="small">12-26 23:00 北京时间</span></td><td><b>客胜 52.0%</b></td><td class="num">客胜 52.4%</td><td>客胜 41.2%</td><td>客胜 41.0%</td><td>客让 0.5 / 客让 0.5</td><td class="num">52.9% / 47.2%</td><td>不下注</td></tr>
+<tr><td><b>埃弗顿 vs 桑德兰</b><br><span class="small">12-26 23:00 北京时间</span></td><td><b>主胜 50.8%</b></td><td class="num">主胜 51.0%</td><td>主胜 43.8%</td><td>主胜 50.8%</td><td>主让 0.5 / 主让 0.5</td><td class="num">44.5% / 38.6%</td><td>不下注</td></tr>
+<tr><td><b>赫尔城 vs 利物浦</b><br><span class="small">12-27 01:30 北京时间</span></td><td><b>客胜 64.5%</b></td><td class="num">客胜 65.7%</td><td>客胜 40.1%</td><td>客胜 40.7%</td><td>客让 1.25 / 客让 1</td><td class="num">64.2% / 50.9%</td><td>不下注</td></tr>
+<tr><td><b>纽卡斯尔联 vs 曼城</b><br><span class="small">12-27 04:00 北京时间</span></td><td><b>客胜 50.6%</b></td><td class="num">客胜 50.8%</td><td>客胜 46.6%</td><td>客胜 46.6%</td><td>客让 0.5 / 客让 0.5</td><td class="num">61.7% / 56.5%</td><td>不下注</td></tr>
+</tbody></table>
+<ul class="small">
+<li><b>首选分布</b>：7 场里 主胜 3 场（阿斯顿维拉 vs 利兹联、托特纳姆热刺 vs 伯恩茅斯、埃弗顿 vs 桑德兰）｜客胜 4 场（伊普斯维奇 vs 布伦特福德、富勒姆 vs 布莱顿、赫尔城 vs 利物浦、纽卡斯尔联 vs 曼城）｜平局 0 场。</li>
+<li><b>融合 vs 市场</b>：7/7 场的首选方向与市场（Shin 去水）一致；逐场最大偏差看「融合较市场」的 pp 列。</li>
+<li><b>最稳的一场</b>：赫尔城 vs 利物浦（融合 客胜 64.5%，市场 客胜 65.7%）；<b>最胶着的一场</b>：托特纳姆热刺 vs 伯恩茅斯（融合 主胜 仅 42.8%，首选概率七场最低）。</li>
+<li><b>统计侧最大分歧</b>：Dixon-Coles 在 赫尔城 vs 利物浦 的「客胜」上给 40.1% vs 市场 65.7%（-25.5pp），而 DC 的「客胜」是 40.1% vs 市场 65.7%（-25.5pp）；分歧最小的是 阿斯顿维拉 vs 利兹联（DC 44.2% vs 市场 45.1%，-0.9pp）。融合权重 0.95 在市场，统计侧只当观点看。</li>
+<li><b>进球侧</b>：2.5 大 从 埃弗顿 vs 桑德兰 的 44.5%（最低）到 赫尔城 vs 利物浦 的 64.2%（最高）；DC 对 2.5 大的读数 赫尔城 vs 利物浦 50.9%（-13.2pp）、埃弗顿 vs 桑德兰 38.6%（-5.9pp）。七场 BTTS 区间 48.2%–62.7%。</li>
+<li><b>盘口与 EV</b>：亚盘实际线 阿斯顿维拉 vs 利兹联 主让 0.25、托特纳姆热刺 vs 伯恩茅斯 主让 0.25、伊普斯维奇 vs 布伦特福德 客让 0.75、富勒姆 vs 布莱顿 客让 0.5、埃弗顿 vs 桑德兰 主让 0.5、赫尔城 vs 利物浦 客让 1.25、纽卡斯尔联 vs 曼城 客让 0.5；全部七场 AH EV 两侧为负（无正值），与系统 8 季回测判定（按 EV 排序 ROI −5.8%）一致，不构成机会。</li>
+<li><b>冷门/风险提示</b>：托特纳姆热刺 vs 伯恩茅斯：势均力敌，无明确热门（最高概率仅 42.8%，冷门结果合计 57.2%）；伊普斯维奇 vs 布伦特福德：Ipswich 主场乏力（主场 3胜6平17负，冷门风险上升）；埃弗顿 vs 桑德兰：Sunderland 客场疲软（客场 6胜8平13负）</li>
+<li><b>价值注</b>：七场 `value_bets` 全空 —— 不是“扫了一遍没机会”，而是价值注通道 2026-12-21 已停用（市场权重 0.95 下阈值不可达，8 季 0 次触发），<b>系统口径：不下注</b>。</li>
+<li><b>数据缺口</b>：伤停表七场全为 null（sportsgambler 本轮只抓到法甲 84 行）；官方首发未公布；天气七场都有雨（降水概率 100%，风速 28.8–33.1 km/h）。</li>
+</ul></div>
+<div class="card">
+<h2>2. 数据时点与口径</h2>
+<h3>2.1 这轮跑了什么</h3><ul class="small">
+<li>2026-12-26 12:35 CST：<code>_odds_auto.py --once</code> 强制轮抓 5 个联赛全市场 raw（h2h/totals/spreads），5 请求 5 成功、落盘 1617 行、余额 <b>149 → 134</b>；其中英超 21 场 / 459 行。</li>
+<li>2026-12-26 13:35 → 13:43 CST：<code>_predict_auto.py --force --no-settle</code> 跑 <code>run.py --no-backtest --sims 1200</code> 耗时 449s，产出当前 payload（generated_at <b>2026-12-26 13:42:36</b>）；本次 --no-settle（未重跑结算；结算在 13:01 那轮做过：rc=0，市场 命中 13/19，12-20 n=17 命中 70.6% / 12-21 n=2 命中 50.0%）。</li>
+<li><b>今晚这轮预测实际跑了三次（13:02 / 13:32 / 13:43）</b>：前两版核对时发现训练缓存缺 12 月赛果（意甲缺 22 场、德甲缺 24 场、法甲缺 24 场），修完缓存回填后重跑定版。<b>英超 7 场的融合概率三版完全一致（最大差 &lt;0.05pp）</b>——英超训练集（160 场，到 12-21）本来就完整，且融合权重 0.95 在市场。详见第 11 节第 10 条。</li>
+<li>本报告与上一版（12-21 21:30）<b>不做逐场 Δ 对比</b>：上一版只有 12-21/12-22 两场，与今晚七场不是同一批比赛。</li></ul>
+<h3>2.2 覆盖面</h3><ul class="small">
+<li>窗口（12-26 12:00 → 12-27 06:00 CST）内有赔率的五大联赛场次：<b>只有英超 7 场</b>（20:30 一场、23:00 四场、次日 01:30 / 04:00 各一场）。</li>
+<li>payload 其余 47 场有价场次均为冬歇后远期盘（最早 2027-01-02 西甲/意甲），列在附录；另有 114 场有赛程无赔率（待开盘）。</li>
+<li>权重口径：市场 0.95 + DC 0.013 / Elo 0.013 / 泊松 0.013 / Kalman 0.013；训练 8 季 13,169 场。</li></ul>
+<h3>2.3 赔率与数据质量</h3>
+<table><thead><tr><th>比赛</th><th>账本</th><th>三向 spread（pp）</th><th class="num">最大 stdev</th><th class="num">抽水</th><th>天气</th></tr></thead><tbody>
+<tr><td>阿斯顿维拉 vs 利兹联</td><td>26 家（1 + 25）</td><td>2.54 / 2.03 / 2.46</td><td class="num">0.65</td><td class="num">5.19%</td><td>小雨 5.3–12.1℃ 风 30.2 km/h</td></tr>
+<tr><td>托特纳姆热刺 vs 伯恩茅斯</td><td>26 家（1 + 25）</td><td>1.74 / 3.13 / 2.62</td><td class="num">0.61</td><td class="num">5.28%</td><td>小雨 6.2–13.1℃ 风 29.9 km/h</td></tr>
+<tr><td>伊普斯维奇 vs 布伦特福德</td><td>26 家（1 + 25）</td><td>2.54 / 2.50 / 4.08</td><td class="num">0.88</td><td class="num">5.20%</td><td>小雨 5.4–12.9℃ 风 28.8 km/h</td></tr>
+<tr><td>富勒姆 vs 布莱顿</td><td>26 家（1 + 25）</td><td>1.71 / 2.63 / 3.94</td><td class="num">0.70</td><td class="num">5.21%</td><td>小雨 6.2–13.1℃ 风 33.1 km/h</td></tr>
+<tr><td>埃弗顿 vs 桑德兰</td><td>26 家（1 + 25）</td><td>4.32 / 2.33 / 3.17</td><td class="num">1.16</td><td class="num">4.95%</td><td>小雨 6.7–13.8℃ 风 32.0 km/h</td></tr>
+<tr><td>赫尔城 vs 利物浦</td><td>26 家（1 + 25）</td><td>2.86 / 2.79 / 4.41</td><td class="num">0.71</td><td class="num">5.21%</td><td>中雨 5.1–13.0℃ 风 32.4 km/h</td></tr>
+<tr><td>纽卡斯尔联 vs 曼城</td><td>26 家（1 + 25）</td><td>2.78 / 2.54 / 3.63</td><td class="num">0.96</td><td class="num">5.20%</td><td>毛毛雨 5.4–13.5℃ 风 31.7 km/h</td></tr>
+</tbody></table>
+<ul class="small">
+<li>账本 26 家（1 原生 + 25 外部），七场均无离群价。</li>
+<li><b>伤停表缺失</b>：<code>injury.home / injury.away</code> 全为 null —— sportsgambler 本轮只抓到法甲（<code>injury_history/2026-12-26.jsonl</code> 84 行全是 F1）；按“数据缺失”标注，不解读为无伤停。</li>
+<li><b>官方首发均未公布</b>；情报层 3–7 条/场（reported 级）；<b>天气七场都有雨</b>（降水概率 100%，风速 28.8–33.1 km/h），只进画像展示、不进入概率。</li></ul>
+</div>
+<div class="match">
+<div class="hd"><h2>3. 阿斯顿维拉 vs 利兹联</h2><div class="small">12-26 20:30 北京时间 ｜ Villa Park ｜ 小雨 5.3–12.1℃ 风 30.2 km/h 降雨概率 100% ｜ 无官方首发</div></div>
+<div class="bd">
+<div class="grid3">
+<div class="kv"><b>融合首选</b><div class="v">主胜 45.1%</div><div class="bar"><i class="h" style="width:45.1%"></i><i class="d" style="width:26.9%"></i><i class="a" style="width:28.0%"></i></div><div class="small">主 45.1% · 平 26.9% · 客 28.0%</div></div>
+<div class="kv"><b>预期进球（融合 / DC）</b><div class="v">1.57 : 1.19</div><div class="small">DC 1.522 : 1.175 · 总 2.76 / 2.70</div></div>
+<div class="kv"><b>亚盘 Pinnacle 主让 0.25</b><div class="v">主 1.88 / 客 2.03</div><div class="small">模型同盘：主 45.1% · 走 13.5% · 客 41.3%</div></div>
+</div>
+<h3>3.1 概率（%）</h3>
+<table><thead><tr><th>口径</th><th class="num">主胜</th><th class="num">平局</th><th class="num">客胜</th><th>首选</th></tr></thead><tbody>
+<tr><td>Dixon-Coles</td><td class="num">44.17</td><td class="num">27.57</td><td class="num">28.26</td><td>主胜</td></tr>
+<tr><td>Elo-Poisson</td><td class="num">46.94</td><td class="num">24.73</td><td class="num">28.33</td><td>主胜</td></tr>
+<tr><td>泊松</td><td class="num">45.64</td><td class="num">25.46</td><td class="num">28.91</td><td>主胜</td></tr>
+<tr><td>Kalman</td><td class="num">44.29</td><td class="num">25.16</td><td class="num">30.55</td><td>主胜</td></tr>
+<tr><td>市场（多庄 Shin 去水）</td><td class="num">45.11</td><td class="num">26.94</td><td class="num">27.95</td><td>主胜</td></tr>
+<tr><td><b>融合</b></td><td class="num"><b>45.12</b></td><td class="num"><b>26.88</b></td><td class="num"><b>28.00</b></td><td><b>主胜</b></td></tr>
+</tbody></table>
+<p class="small">均价 2.128 / 3.498 / 3.377（抽水 5.19%），最高价 2.22 / 3.7 / 3.6。融合较市场：主 +0.01pp / 平 -0.06pp / 客 +0.05pp。四项统计模型在「主胜」上：DC 44.2% / Elo-Poisson 46.9% / 泊松 45.6% / Kalman 44.3%（市场 45.1%）。</p>
+<h3>3.2 进球 · 大小球 · 比分</h3>
+<table><tbody>
+<tr><th style="width:150px">DC 射正速率层</th><td>进球口径 1.527 : 1.165 ＋ 射正口径 1.516 : 1.185（50/50）→ 合成 <b>1.522 : 1.175</b>（rate_layer，射正换算 0.3239）</td></tr>
+<tr><th>大小球 2.5</th><td>融合/市场反解 <b>大 52.19%</b> ／ 小 47.81%；DC <b>50.55%</b>（差 -1.64pp）；1.5 大 77.34%、3.5 大 30.00%、4.5 大 14.67%</td></tr>
+<tr><th>双方进球</th><td>是 56.23% / 否 43.77%（DC 55.11% / 44.89%）</td></tr>
+<tr><th>最可能比分</th><td><b>1-1</b> 12.88%、2-1 9.29%、1-0 8.85%、2-0 7.80%、0-0 7.37%、1-2 7.03%</td></tr>
+<tr><th>亚盘判断</th><td>模型同盘：主 45.12% / 走 13.54% / 客 41.34%；模型连续公平线 -0.32（与市场线差 -0.07 球）；系统 AH EV：主 -1.63%、客 -2.54%</td></tr>
+</tbody></table>
+<h3>3.3 基本面与伤停</h3>
+<div class="grid2"><div>
+<p><span class="tag blue">积分榜</span>阿斯顿维拉 第 7（25 分 / 16 场，场均 1.56）｜利兹联 第 5（27 分 / 16 场，场均 1.69）</p>
+<p><span class="tag blue">主客场</span>阿斯顿维拉 主场 8 场 2 胜 4 平 2 负 11:11（场均 1.25 分）；利兹联 客场 8 场 2 胜 3 平 3 负 7:8（场均 1.12 分）</p>
+<p><span class="tag blue">近 6 轮</span>阿斯顿维拉 客W 2-0 Chelsea、客W 6-0 Coventry、主D 3-3 Crystal Palace、主W 2-1 Everton、客D 2-2 Ipswich、主D 0-0 Sunderland；利兹联 主W 3-0 Fulham、客D 0-0 Liverpool、主W 2-1 Ipswich、客L 0-2 Man City、主W 3-0 Coventry、客W 4-1 Chelsea</p>
+<p><span class="tag amber">交锋</span>2026-02-21 Aston Villa 1-1 Leeds；2025-11-23 Leeds 1-2 Aston Villa；2023-01-13 Aston Villa 2-1 Leeds；2022-10-02 Leeds 0-0 Aston Villa</p>
+<p><span class="tag">攻防</span>攻/防/净：阿斯顿维拉 1.270 / 1.078 / 1.179 ｜ 利兹联 1.090 / 0.990 / 1.101（1.0=联赛均值）</p>
+</div><div>
+<p><span class="tag red">伤停缺失</span>伤停表为空（sportsgambler 本轮仅抓到法甲）→ <b>数据缺失、不等于无伤停</b></p>
+<p><span class="tag">看点</span>四个看点均未命中，本场暂无冷门苗头提示。</p>
+<p><span class="tag">均衡度</span>方差 0.384、极差比 1.644（高度均衡阈值 &lt;0.3 / &lt;1.5）</p>
+<p><span class="tag">情报</span>新闻 4 条（主 4 / 客 0）：阿斯顿维拉、切尔西 有相关报道；阿斯顿维拉 涉及转会传闻</p>
+</div></div>
+<div class="hl"><b>读法</b>：融合首选 <b>主胜 45.1%</b>（主 45.1 / 平 26.9 / 客 28.0），市场隐含 主胜 45.1%（偏差 +0.0pp；权重 0.95 在市场，两者几乎重合）。 四项统计模型首选：DC 主胜 44.2%、Elo-Poisson 主胜 46.9%、泊松 主胜 45.6%、Kalman 主胜 44.3%。 模型一致性：各模型方向一致（均指向「主胜」，结论稳健）。 进球侧：预期进球 1.57 : 1.19（总 2.76），2.5 大 52.2%（DC 50.5%，-1.6pp），BTTS 56.2%，最可能比分 1-1（12.9%）。 盘口：Pinnacle 主让 0.25（主 1.88 / 客 2.03），模型同盘 主 45.1% / 走 13.5% / 客 41.3%；模型连续公平线 -0.32（与市场线差 -0.07 球）；AH EV 主 -1.63% / 客 -2.54%。 基本面：阿斯顿维拉 第 7（25 分 / 16 场，场均 1.56）｜利兹联 第 5（27 分 / 16 场，场均 1.69）。阿斯顿维拉 主场 8 场 2 胜 4 平 2 负（进 11 失 11，场均 1.25 分）；利兹联 客场 8 场 2 胜 3 平 3 负（进 7 失 8，场均 1.12 分）。攻防强度（1.0=联赛均值）：阿斯顿维拉 攻 1.27 / 防 1.08（净 1.18）；利兹联 攻 1.09 / 防 0.99（净 1.10）。 看点：四个看点均未命中，本场暂无冷门苗头提示。 均衡度：赔率方差 0.384、极差比 1.644（高度均衡阈值 &lt;0.3 / &lt;1.5，未落入则不触发“平局被低估”提示）。 <b>系统口径：无价值注、不下注</b>；伤停表为空属数据缺失、官方首发未公布，开球前约 1 小时重点看首发名单与伤停源是否恢复。</div>
+<p class="small">天气备注：降雨明显：场地湿滑，传球失误率上升，节奏可能放慢（历史进球略降）；强风（≥30km/h）：长传/角球/定位球精度下降，利于低节奏打法</p>
+</div></div>
+<div class="match">
+<div class="hd"><h2>4. 托特纳姆热刺 vs 伯恩茅斯</h2><div class="small">12-26 23:00 北京时间 ｜ Tottenham Hotspur Stadium ｜ 小雨 6.2–13.1℃ 风 29.9 km/h 降雨概率 100% ｜ 无官方首发</div></div>
+<div class="bd">
+<div class="grid3">
+<div class="kv"><b>融合首选</b><div class="v">主胜 42.8%</div><div class="bar"><i class="h" style="width:42.8%"></i><i class="d" style="width:26.8%"></i><i class="a" style="width:30.4%"></i></div><div class="small">主 42.8% · 平 26.8% · 客 30.4%</div></div>
+<div class="kv"><b>预期进球（融合 / DC）</b><div class="v">1.57 : 1.29</div><div class="small">DC 1.487 : 1.350 · 总 2.86 / 2.84</div></div>
+<div class="kv"><b>亚盘 Pinnacle 主让 0.25</b><div class="v">主 1.96 / 客 1.94</div><div class="small">模型同盘：主 42.8% · 走 13.4% · 客 43.8%</div></div>
+</div>
+<h3>4.1 概率（%）</h3>
+<table><thead><tr><th>口径</th><th class="num">主胜</th><th class="num">平局</th><th class="num">客胜</th><th>首选</th></tr></thead><tbody>
+<tr><td>Dixon-Coles</td><td class="num">39.51</td><td class="num">27.16</td><td class="num">33.33</td><td>主胜</td></tr>
+<tr><td>Elo-Poisson</td><td class="num">35.66</td><td class="num">25.60</td><td class="num">38.74</td><td>客胜</td></tr>
+<tr><td>泊松</td><td class="num">40.19</td><td class="num">25.34</td><td class="num">34.48</td><td>主胜</td></tr>
+<tr><td>Kalman</td><td class="num">37.35</td><td class="num">25.61</td><td class="num">37.04</td><td>主胜</td></tr>
+<tr><td>市场（多庄 Shin 去水）</td><td class="num">43.06</td><td class="num">26.85</td><td class="num">30.10</td><td>主胜</td></tr>
+<tr><td><b>融合</b></td><td class="num"><b>42.81</b></td><td class="num"><b>26.81</b></td><td class="num"><b>30.38</b></td><td><b>主胜</b></td></tr>
+</tbody></table>
+<p class="small">均价 2.225 / 3.506 / 3.143（抽水 5.28%），最高价 2.32 / 3.67 / 3.35。融合较市场：主 -0.25pp / 平 -0.04pp / 客 +0.28pp。四项统计模型在「主胜」上：DC 39.5% / Elo-Poisson 35.7% / 泊松 40.2% / Kalman 37.4%（市场 43.1%）。</p>
+<h3>4.2 进球 · 大小球 · 比分</h3>
+<table><tbody>
+<tr><th style="width:150px">DC 射正速率层</th><td>进球口径 1.454 : 1.333 ＋ 射正口径 1.519 : 1.367（50/50）→ 合成 <b>1.487 : 1.350</b>（rate_layer，射正换算 0.3239）</td></tr>
+<tr><th>大小球 2.5</th><td>融合/市场反解 <b>大 54.52%</b> ／ 小 45.48%；DC <b>53.91%</b>（差 -0.61pp）；1.5 大 78.98%、3.5 大 32.19%、4.5 大 16.21%</td></tr>
+<tr><th>双方进球</th><td>是 58.49% / 否 41.51%（DC 58.38% / 41.62%）</td></tr>
+<tr><th>最可能比分</th><td><b>1-1</b> 12.64%、2-1 9.10%、1-0 7.92%、1-2 7.49%、2-0 7.04%、0-0 6.76%</td></tr>
+<tr><th>亚盘判断</th><td>模型同盘：主 42.81% / 走 13.40% / 客 43.79%；模型连续公平线 -0.23（与市场线差 +0.02 球）；系统 AH EV：主 -2.69%、客 -1.65%</td></tr>
+</tbody></table>
+<h3>4.3 基本面与伤停</h3>
+<div class="grid2"><div>
+<p><span class="tag blue">积分榜</span>托特纳姆热刺 第 12（20 分 / 16 场，场均 1.25）｜伯恩茅斯 第 11（23 分 / 16 场，场均 1.44）</p>
+<p><span class="tag blue">主客场</span>托特纳姆热刺 主场 8 场 3 胜 3 平 2 负 11:8（场均 1.50 分）；伯恩茅斯 客场 7 场 3 胜 1 平 3 负 12:15（场均 1.43 分）</p>
+<p><span class="tag blue">近 6 轮</span>托特纳姆热刺 客L 1-2 Liverpool、客L 0-2 Hull、主D 1-1 Arsenal、主D 1-1 Fulham、客W 2-0 Sunderland、主W 2-0 Ipswich；伯恩茅斯 主D 1-1 Coventry、客L 1-4 Arsenal、主L 0-2 Hull、主D 0-0 Brighton、客W 2-1 Fulham、主W 2-0 Nott&#x27;m Forest</p>
+<p><span class="tag amber">交锋</span>2026-01-07 Bournemouth 3-2 Tottenham；2025-08-30 Tottenham 0-1 Bournemouth；2025-03-09 Tottenham 2-2 Bournemouth；2024-12-05 Bournemouth 1-0 Tottenham</p>
+<p><span class="tag">攻防</span>攻/防/净：托特纳姆热刺 1.156 / 1.084 / 1.067 ｜ 伯恩茅斯 1.245 / 1.063 / 1.172（1.0=联赛均值）</p>
+</div><div>
+<p><span class="tag red">伤停缺失</span>伤停表为空（sportsgambler 本轮仅抓到法甲）→ <b>数据缺失、不等于无伤停</b></p>
+<p><span class="tag amber">看点命中</span>风格克制关系（plausible）：主队风格「攻强守弱」vs 客队风格「攻强守弱」：双方都是攻强守弱 —— 互捅局，进球数容易走高，胜负随机性大</p>
+<p><span class="tag">均衡度</span>方差 0.291、极差比 1.576（高度均衡阈值 &lt;0.3 / &lt;1.5）</p>
+<p><span class="tag">情报</span>新闻 7 条（主 7 / 客 0）：托特纳姆热刺 涉及转会传闻</p>
+</div></div>
+<div class="hl"><b>读法</b>：融合首选 <b>主胜 42.8%</b>（主 42.8 / 平 26.8 / 客 30.4），市场隐含 主胜 43.1%（偏差 -0.2pp；权重 0.95 在市场，两者几乎重合）。 四项统计模型首选：DC 主胜 39.5%、Elo-Poisson 客胜 38.7%、泊松 主胜 40.2%、Kalman 主胜 37.4%。 模型一致性：势均力敌，无明确热门（最高概率仅 42.8%，冷门结果合计 57.2%）。 进球侧：预期进球 1.57 : 1.29（总 2.86），2.5 大 54.5%（DC 53.9%，-0.6pp），BTTS 58.5%，最可能比分 1-1（12.6%）。 盘口：Pinnacle 主让 0.25（主 1.96 / 客 1.94），模型同盘 主 42.8% / 走 13.4% / 客 43.8%；模型连续公平线 -0.23（与市场线差 +0.02 球）；AH EV 主 -2.69% / 客 -1.65%。 基本面：托特纳姆热刺 第 12（20 分 / 16 场，场均 1.25）｜伯恩茅斯 第 11（23 分 / 16 场，场均 1.44）。托特纳姆热刺 主场 8 场 3 胜 3 平 2 负（进 11 失 8，场均 1.50 分）；伯恩茅斯 客场 7 场 3 胜 1 平 3 负（进 12 失 15，场均 1.43 分）。攻防强度（1.0=联赛均值）：托特纳姆热刺 攻 1.16 / 防 1.08（净 1.07）；伯恩茅斯 攻 1.25 / 防 1.06（净 1.17）。 看点：命中 1 个看点，冷门苗头不明显。 均衡度：赔率方差 0.291、极差比 1.576（高度均衡阈值 &lt;0.3 / &lt;1.5，未落入则不触发“平局被低估”提示）。 <b>系统口径：无价值注、不下注</b>；伤停表为空属数据缺失、官方首发未公布，开球前约 1 小时重点看首发名单与伤停源是否恢复。</div>
+<p class="small">天气备注：降雨明显：场地湿滑，传球失误率上升，节奏可能放慢（历史进球略降）；风偏大：定位球与长传受影响</p>
+</div></div>
+<div class="match">
+<div class="hd"><h2>5. 伊普斯维奇 vs 布伦特福德</h2><div class="small">12-26 23:00 北京时间 ｜ Portman Road ｜ 小雨 5.4–12.9℃ 风 28.8 km/h 降雨概率 100% ｜ 无官方首发</div></div>
+<div class="bd">
+<div class="grid3">
+<div class="kv"><b>融合首选</b><div class="v">客胜 58.3%</div><div class="bar"><i class="h" style="width:19.5%"></i><i class="d" style="width:22.2%"></i><i class="a" style="width:58.3%"></i></div><div class="small">主 19.5% · 平 22.2% · 客 58.3%</div></div>
+<div class="kv"><b>预期进球（融合 / DC）</b><div class="v">1.10 : 2.00</div><div class="small">DC 1.129 : 1.875 · 总 3.09 / 3.00</div></div>
+<div class="kv"><b>亚盘 Pinnacle 客让 0.75</b><div class="v">主 2.06 / 客 1.86</div><div class="small">模型同盘：主 42.7% · 走 11.2% · 客 46.1%</div></div>
+</div>
+<h3>5.1 概率（%）</h3>
+<table><thead><tr><th>口径</th><th class="num">主胜</th><th class="num">平局</th><th class="num">客胜</th><th>首选</th></tr></thead><tbody>
+<tr><td>Dixon-Coles</td><td class="num">21.75</td><td class="num">24.41</td><td class="num">53.84</td><td>客胜</td></tr>
+<tr><td>Elo-Poisson</td><td class="num">19.84</td><td class="num">22.58</td><td class="num">57.58</td><td>客胜</td></tr>
+<tr><td>泊松</td><td class="num">16.71</td><td class="num">19.37</td><td class="num">63.92</td><td>客胜</td></tr>
+<tr><td>Kalman</td><td class="num">17.30</td><td class="num">21.28</td><td class="num">61.42</td><td>客胜</td></tr>
+<tr><td>市场（多庄 Shin 去水）</td><td class="num">19.50</td><td class="num">22.24</td><td class="num">58.26</td><td>客胜</td></tr>
+<tr><td><b>融合</b></td><td class="num"><b>19.47</b></td><td class="num"><b>22.22</b></td><td class="num"><b>58.31</b></td><td><b>客胜</b></td></tr>
+</tbody></table>
+<p class="small">均价 4.749 / 4.197 / 1.658（抽水 5.20%），最高价 5.2 / 4.4 / 1.74。融合较市场：主 -0.03pp / 平 -0.02pp / 客 +0.05pp。四项统计模型在「客胜」上：DC 53.8% / Elo-Poisson 57.6% / 泊松 63.9% / Kalman 61.4%（市场 58.3%）。</p>
+<h3>5.2 进球 · 大小球 · 比分</h3>
+<table><tbody>
+<tr><th style="width:150px">DC 射正速率层</th><td>进球口径 1.044 : 2.234 ＋ 射正口径 1.307 : 1.574（50/50）→ 合成 <b>1.168 : 1.875</b>（rate_layer，射正换算 0.3239）</td></tr>
+<tr><th>大小球 2.5</th><td>融合/市场反解 <b>大 59.74%</b> ／ 小 40.26%；DC <b>57.77%</b>（差 -1.97pp）；1.5 大 82.34%、3.5 大 37.37%、4.5 大 20.07%</td></tr>
+<tr><th>双方进球</th><td>是 58.47% / 否 41.53%（DC 58.24% / 41.76%）</td></tr>
+<tr><th>最可能比分</th><td><b>1-1</b> 10.83%、1-2 9.91%、0-2 9.04%、0-1 8.15%、1-3 6.60%、0-3 6.01%</td></tr>
+<tr><th>亚盘判断</th><td>模型同盘：主 42.69% / 走 11.21% / 客 46.10%；模型连续公平线 0.83（与市场线差 +0.08 球）；系统 AH EV：主 -0.85%、客 -3.04%</td></tr>
+</tbody></table>
+<h3>5.3 基本面与伤停</h3>
+<div class="grid2"><div>
+<p><span class="tag blue">积分榜</span>伊普斯维奇 第 19（12 分 / 16 场，场均 0.75）｜布伦特福德 第 6（25 分 / 16 场，场均 1.56）</p>
+<p><span class="tag blue">主客场</span>伊普斯维奇 主场 7 场 2 胜 2 平 3 负 8:12（场均 1.14 分）；布伦特福德 客场 7 场 2 胜 4 平 1 负 12:8（场均 1.43 分）</p>
+<p><span class="tag blue">近 6 轮</span>伊普斯维奇 客L 0-4 Brighton、主L 0-3 Newcastle、客L 1-2 Leeds、客L 0-2 Coventry、主D 2-2 Aston Villa、客L 0-2 Tottenham；布伦特福德 主L 1-4 Newcastle、客W 2-0 Fulham、主D 1-1 Man City、主D 1-1 Arsenal、客W 4-0 Man United、主W 4-0 Everton</p>
+<p><span class="tag amber">交锋</span>2025-05-10 Ipswich 0-1 Brentford；2024-10-26 Brentford 4-3 Ipswich</p>
+<p><span class="tag">攻防</span>攻/防/净：伊普斯维奇 0.871 / 1.534 / 0.568 ｜ 布伦特福德 1.222 / 1.108 / 1.103（1.0=联赛均值）</p>
+</div><div>
+<p><span class="tag red">伤停缺失</span>伤停表为空（sportsgambler 本轮仅抓到法甲）→ <b>数据缺失、不等于无伤停</b></p>
+<p><span class="tag">看点</span>四个看点均未命中，本场暂无冷门苗头提示。</p>
+<p><span class="tag">均衡度</span>方差 1.812、极差比 2.864（高度均衡阈值 &lt;0.3 / &lt;1.5）</p>
+<p><span class="tag">情报</span>新闻 4 条（主 4 / 客 0）：伊普斯维奇 涉及主帅或教练组动向</p>
+</div></div>
+<div class="hl"><b>读法</b>：融合首选 <b>客胜 58.3%</b>（主 19.5 / 平 22.2 / 客 58.3），市场隐含 客胜 58.3%（偏差 +0.1pp；权重 0.95 在市场，两者几乎重合）。 四项统计模型首选：DC 客胜 53.8%、Elo-Poisson 客胜 57.6%、泊松 客胜 63.9%、Kalman 客胜 61.4%。 模型一致性：Ipswich 主场乏力（主场 3胜6平17负，冷门风险上升）；各模型方向一致（均指向「客胜」，结论稳健）。 进球侧：预期进球 1.10 : 2.00（总 3.09），2.5 大 59.7%（DC 57.8%，-2.0pp），BTTS 58.5%，最可能比分 1-1（10.8%）。 盘口：Pinnacle 客让 0.75（主 2.06 / 客 1.86），模型同盘 主 42.7% / 走 11.2% / 客 46.1%；模型连续公平线 0.83（与市场线差 +0.08 球）；AH EV 主 -0.85% / 客 -3.04%。 基本面：伊普斯维奇 第 19（12 分 / 16 场，场均 0.75）｜布伦特福德 第 6（25 分 / 16 场，场均 1.56）。伊普斯维奇 主场 7 场 2 胜 2 平 3 负（进 8 失 12，场均 1.14 分）；布伦特福德 客场 7 场 2 胜 4 平 1 负（进 12 失 8，场均 1.43 分）。攻防强度（1.0=联赛均值）：伊普斯维奇 攻 0.87 / 防 1.53（净 0.57）；布伦特福德 攻 1.22 / 防 1.11（净 1.10）。 看点：四个看点均未命中，本场暂无冷门苗头提示。 均衡度：赔率方差 1.812、极差比 2.864（高度均衡阈值 &lt;0.3 / &lt;1.5，未落入则不触发“平局被低估”提示）。 <b>系统口径：无价值注、不下注</b>；伤停表为空属数据缺失、官方首发未公布，开球前约 1 小时重点看首发名单与伤停源是否恢复。</div>
+<p class="small">天气备注：降雨明显：场地湿滑，传球失误率上升，节奏可能放慢（历史进球略降）；风偏大：定位球与长传受影响</p>
+</div></div>
+<div class="match">
+<div class="hd"><h2>6. 富勒姆 vs 布莱顿</h2><div class="small">12-26 23:00 北京时间 ｜ Craven Cottage ｜ 小雨 6.2–13.1℃ 风 33.1 km/h 降雨概率 100% ｜ 无官方首发</div></div>
+<div class="bd">
+<div class="grid3">
+<div class="kv"><b>融合首选</b><div class="v">客胜 52.0%</div><div class="bar"><i class="h" style="width:22.5%"></i><i class="d" style="width:25.5%"></i><i class="a" style="width:52.0%"></i></div><div class="small">主 22.5% · 平 25.5% · 客 52.0%</div></div>
+<div class="kv"><b>预期进球（融合 / DC）</b><div class="v">1.07 : 1.72</div><div class="small">DC 1.163 : 1.401 · 总 2.79 / 2.56</div></div>
+<div class="kv"><b>亚盘 Pinnacle 客让 0.5</b><div class="v">主 2.06 / 客 1.85</div><div class="small">模型同盘：主 48.4% · 走 0.0% · 客 51.6%</div></div>
+</div>
+<h3>6.1 概率（%）</h3>
+<table><thead><tr><th>口径</th><th class="num">主胜</th><th class="num">平局</th><th class="num">客胜</th><th>首选</th></tr></thead><tbody>
+<tr><td>Dixon-Coles</td><td class="num">30.09</td><td class="num">28.65</td><td class="num">41.25</td><td>客胜</td></tr>
+<tr><td>Elo-Poisson</td><td class="num">33.50</td><td class="num">25.52</td><td class="num">40.97</td><td>客胜</td></tr>
+<tr><td>泊松</td><td class="num">29.18</td><td class="num">26.65</td><td class="num">44.17</td><td>客胜</td></tr>
+<tr><td>Kalman</td><td class="num">25.72</td><td class="num">24.35</td><td class="num">49.93</td><td>客胜</td></tr>
+<tr><td>市场（多庄 Shin 去水）</td><td class="num">22.19</td><td class="num">25.41</td><td class="num">52.39</td><td>客胜</td></tr>
+<tr><td><b>融合</b></td><td class="num"><b>22.54</b></td><td class="num"><b>25.46</b></td><td class="num"><b>52.00</b></td><td><b>客胜</b></td></tr>
+</tbody></table>
+<p class="small">均价 4.204 / 3.697 / 1.839（抽水 5.21%），最高价 4.5 / 3.85 / 1.94。融合较市场：主 +0.35pp / 平 +0.05pp / 客 -0.39pp。四项统计模型在「客胜」上：DC 41.2% / Elo-Poisson 41.0% / 泊松 44.2% / Kalman 49.9%（市场 52.4%）。</p>
+<h3>6.2 进球 · 大小球 · 比分</h3>
+<table><tbody>
+<tr><th style="width:150px">DC 射正速率层</th><td>进球口径 1.087 : 1.400 ＋ 射正口径 1.246 : 1.401（50/50）→ 合成 <b>1.163 : 1.401</b>（rate_layer，射正换算 0.3239）</td></tr>
+<tr><th>大小球 2.5</th><td>融合/市场反解 <b>大 52.91%</b> ／ 小 47.09%；DC <b>47.25%</b>（差 -5.66pp）；1.5 大 77.81%、3.5 大 30.67%、4.5 大 15.14%</td></tr>
+<tr><th>双方进球</th><td>是 55.02% / 否 44.98%（DC 52.95% / 47.05%）</td></tr>
+<tr><th>最可能比分</th><td><b>1-1</b> 12.31%、1-2 9.72%、0-1 9.52%、0-2 9.08%、0-0 7.14%、2-1 6.05%</td></tr>
+<tr><th>亚盘判断</th><td>模型同盘：主 48.40% / 走 0.00% / 客 51.60%；模型连续公平线 0.57（与市场线差 +0.07 球）；系统 AH EV：主 -0.30%、客 -4.54%</td></tr>
+</tbody></table>
+<h3>6.3 基本面与伤停</h3>
+<div class="grid2"><div>
+<p><span class="tag blue">积分榜</span>富勒姆 第 17（13 分 / 16 场，场均 0.81）｜布莱顿 第 3（30 分 / 16 场，场均 1.88）</p>
+<p><span class="tag blue">主客场</span>富勒姆 主场 7 场 1 胜 2 平 4 负 8:12（场均 0.71 分）；布莱顿 客场 8 场 3 胜 2 平 3 负 11:8（场均 1.38 分）</p>
+<p><span class="tag blue">近 6 轮</span>富勒姆 客L 0-3 Leeds、主L 0-2 Brentford、客D 2-2 Everton、客D 1-1 Tottenham、主L 1-2 Bournemouth、客D 1-1 Man City；布莱顿 主W 4-0 Ipswich、主W 2-1 Everton、客D 0-0 Nott&#x27;m Forest、客D 0-0 Bournemouth、主L 0-1 Newcastle、客L 0-2 Hull</p>
+<p><span class="tag amber">交锋</span>2026-01-24 Fulham 2-1 Brighton；2025-08-16 Brighton 1-1 Fulham；2025-03-08 Brighton 2-1 Fulham；2024-12-05 Fulham 3-1 Brighton</p>
+<p><span class="tag">攻防</span>攻/防/净：富勒姆 1.035 / 1.063 / 0.974 ｜ 布莱顿 1.318 / 0.929 / 1.419（1.0=联赛均值）</p>
+</div><div>
+<p><span class="tag red">伤停缺失</span>伤停表为空（sportsgambler 本轮仅抓到法甲）→ <b>数据缺失、不等于无伤停</b></p>
+<p><span class="tag">看点</span>四个看点均未命中，本场暂无冷门苗头提示。</p>
+<p><span class="tag">均衡度</span>方差 1.034、极差比 2.286（高度均衡阈值 &lt;0.3 / &lt;1.5）</p>
+<p><span class="tag">情报</span>新闻 3 条（主 2 / 客 1）：富勒姆 涉及转会传闻；利物浦、布莱顿 涉及转会传闻；涉及近期竞技状态（偏利好）</p>
+</div></div>
+<div class="hl"><b>读法</b>：融合首选 <b>客胜 52.0%</b>（主 22.5 / 平 25.5 / 客 52.0），市场隐含 客胜 52.4%（偏差 -0.4pp；权重 0.95 在市场，两者几乎重合）。 四项统计模型首选：DC 客胜 41.2%、Elo-Poisson 客胜 41.0%、泊松 客胜 44.2%、Kalman 客胜 49.9%。 模型一致性：各模型方向一致（均指向「客胜」，结论稳健）。 进球侧：预期进球 1.07 : 1.72（总 2.79），2.5 大 52.9%（DC 47.2%，-5.7pp），BTTS 55.0%，最可能比分 1-1（12.3%）。 盘口：Pinnacle 客让 0.5（主 2.06 / 客 1.85），模型同盘 主 48.4% / 走 0.0% / 客 51.6%；模型连续公平线 0.57（与市场线差 +0.07 球）；AH EV 主 -0.30% / 客 -4.54%。 基本面：富勒姆 第 17（13 分 / 16 场，场均 0.81）｜布莱顿 第 3（30 分 / 16 场，场均 1.88）。富勒姆 主场 7 场 1 胜 2 平 4 负（进 8 失 12，场均 0.71 分）；布莱顿 客场 8 场 3 胜 2 平 3 负（进 11 失 8，场均 1.38 分）。攻防强度（1.0=联赛均值）：富勒姆 攻 1.03 / 防 1.06（净 0.97）；布莱顿 攻 1.32 / 防 0.93（净 1.42）。 看点：四个看点均未命中，本场暂无冷门苗头提示。 均衡度：赔率方差 1.034、极差比 2.286（高度均衡阈值 &lt;0.3 / &lt;1.5，未落入则不触发“平局被低估”提示）。 <b>系统口径：无价值注、不下注</b>；伤停表为空属数据缺失、官方首发未公布，开球前约 1 小时重点看首发名单与伤停源是否恢复。</div>
+<p class="small">天气备注：降雨明显：场地湿滑，传球失误率上升，节奏可能放慢（历史进球略降）；强风（≥30km/h）：长传/角球/定位球精度下降，利于低节奏打法</p>
+</div></div>
+<div class="match">
+<div class="hd"><h2>7. 埃弗顿 vs 桑德兰</h2><div class="small">12-26 23:00 北京时间 ｜ Hill Dickinson Stadium ｜ 小雨 6.7–13.8℃ 风 32.0 km/h 降雨概率 100% ｜ 无官方首发</div></div>
+<div class="bd">
+<div class="grid3">
+<div class="kv"><b>融合首选</b><div class="v">主胜 50.8%</div><div class="bar"><i class="h" style="width:50.8%"></i><i class="d" style="width:27.5%"></i><i class="a" style="width:21.6%"></i></div><div class="small">主 50.8% · 平 27.5% · 客 21.6%</div></div>
+<div class="kv"><b>预期进球（融合 / DC）</b><div class="v">1.54 : 0.92</div><div class="small">DC 1.300 : 0.933 · 总 2.46 / 2.23</div></div>
+<div class="kv"><b>亚盘 Pinnacle 主让 0.5</b><div class="v">主 1.94 / 客 1.96</div><div class="small">模型同盘：主 50.8% · 走 0.0% · 客 49.2%</div></div>
+</div>
+<h3>7.1 概率（%）</h3>
+<table><thead><tr><th>口径</th><th class="num">主胜</th><th class="num">平局</th><th class="num">客胜</th><th>首选</th></tr></thead><tbody>
+<tr><td>Dixon-Coles</td><td class="num">43.80</td><td class="num">30.60</td><td class="num">25.60</td><td>主胜</td></tr>
+<tr><td>Elo-Poisson</td><td class="num">50.82</td><td class="num">24.00</td><td class="num">25.19</td><td>主胜</td></tr>
+<tr><td>泊松</td><td class="num">43.83</td><td class="num">29.40</td><td class="num">26.76</td><td>主胜</td></tr>
+<tr><td>Kalman</td><td class="num">46.94</td><td class="num">24.80</td><td class="num">28.27</td><td>主胜</td></tr>
+<tr><td>市场（多庄 Shin 去水）</td><td class="num">51.04</td><td class="num">27.56</td><td class="num">21.40</td><td>主胜</td></tr>
+<tr><td><b>融合</b></td><td class="num"><b>50.82</b></td><td class="num"><b>27.54</b></td><td class="num"><b>21.64</b></td><td><b>主胜</b></td></tr>
+</tbody></table>
+<p class="small">均价 1.89 / 3.432 / 4.366（抽水 4.95%），最高价 1.97 / 3.6 / 4.8。融合较市场：主 -0.22pp / 平 -0.02pp / 客 +0.24pp。四项统计模型在「主胜」上：DC 43.8% / Elo-Poisson 50.8% / 泊松 43.8% / Kalman 46.9%（市场 51.0%）。</p>
+<h3>7.2 进球 · 大小球 · 比分</h3>
+<table><tbody>
+<tr><th style="width:150px">DC 射正速率层</th><td>进球口径 1.210 : 0.887 ＋ 射正口径 1.396 : 0.983（50/50）→ 合成 <b>1.300 : 0.933</b>（rate_layer，射正换算 0.3239）</td></tr>
+<tr><th>大小球 2.5</th><td>融合/市场反解 <b>大 44.51%</b> ／ 小 55.49%；DC <b>38.61%</b>（差 -5.90pp）；1.5 大 71.47%、3.5 大 23.32%、4.5 大 10.31%</td></tr>
+<tr><th>双方进球</th><td>是 48.23% / 否 51.77%（DC 45.31% / 54.69%）</td></tr>
+<tr><th>最可能比分</th><td><b>1-1</b> 13.19%、1-0 12.11%、2-0 10.17%、0-0 9.67%、2-1 9.32%、0-1 6.76%</td></tr>
+<tr><th>亚盘判断</th><td>模型同盘：主 50.82% / 走 0.00% / 客 49.18%；模型连续公平线 -0.53（与市场线差 -0.03 球）；系统 AH EV：主 -1.41%、客 -3.61%</td></tr>
+</tbody></table>
+<h3>7.3 基本面与伤停</h3>
+<div class="grid2"><div>
+<p><span class="tag blue">积分榜</span>埃弗顿 第 14（18 分 / 16 场，场均 1.12）｜桑德兰 第 16（14 分 / 16 场，场均 0.88）</p>
+<p><span class="tag blue">主客场</span>埃弗顿 主场 7 场 3 胜 3 平 1 负 11:8（场均 1.71 分）；桑德兰 客场 8 场 1 胜 2 平 5 负 8:15（场均 0.62 分）</p>
+<p><span class="tag blue">近 6 轮</span>埃弗顿 客L 1-2 Nott&#x27;m Forest、客L 1-2 Brighton、主D 2-2 Fulham、客L 1-2 Aston Villa、主D 1-1 Liverpool、客L 0-4 Brentford；桑德兰 主D 2-2 Crystal Palace、主D 2-2 Nott&#x27;m Forest、客W 1-0 Newcastle、客L 1-2 Liverpool、主L 0-2 Tottenham、客D 0-0 Aston Villa</p>
+<p><span class="tag amber">交锋</span>2026-05-17 Everton 1-3 Sunderland；2025-11-03 Sunderland 1-1 Everton</p>
+<p><span class="tag">攻防</span>攻/防/净：埃弗顿 1.010 / 1.064 / 0.949 ｜ 桑德兰 0.878 / 1.064 / 0.825（1.0=联赛均值）</p>
+</div><div>
+<p><span class="tag red">伤停缺失</span>伤停表为空（sportsgambler 本轮仅抓到法甲）→ <b>数据缺失、不等于无伤停</b></p>
+<p><span class="tag">看点</span>四个看点均未命中，本场暂无冷门苗头提示。</p>
+<p><span class="tag">均衡度</span>方差 1.042、极差比 2.310（高度均衡阈值 &lt;0.3 / &lt;1.5）</p>
+<p><span class="tag">情报</span>新闻 3 条（主 2 / 客 1）：埃弗顿 涉及转会传闻；弗罗西诺内、摩纳哥 等 涉及转会传闻；涉及近期竞技状态（偏利好）；桑德兰 涉及转会传闻</p>
+</div></div>
+<div class="hl"><b>读法</b>：融合首选 <b>主胜 50.8%</b>（主 50.8 / 平 27.5 / 客 21.6），市场隐含 主胜 51.0%（偏差 -0.2pp；权重 0.95 在市场，两者几乎重合）。 四项统计模型首选：DC 主胜 43.8%、Elo-Poisson 主胜 50.8%、泊松 主胜 43.8%、Kalman 主胜 46.9%。 模型一致性：Sunderland 客场疲软（客场 6胜8平13负）；各模型方向一致（均指向「主胜」，结论稳健）。 进球侧：预期进球 1.54 : 0.92（总 2.46），2.5 大 44.5%（DC 38.6%，-5.9pp），BTTS 48.2%，最可能比分 1-1（13.2%）。 盘口：Pinnacle 主让 0.5（主 1.94 / 客 1.96），模型同盘 主 50.8% / 走 0.0% / 客 49.2%；模型连续公平线 -0.53（与市场线差 -0.03 球）；AH EV 主 -1.41% / 客 -3.61%。 基本面：埃弗顿 第 14（18 分 / 16 场，场均 1.12）｜桑德兰 第 16（14 分 / 16 场，场均 0.88）。埃弗顿 主场 7 场 3 胜 3 平 1 负（进 11 失 8，场均 1.71 分）；桑德兰 客场 8 场 1 胜 2 平 5 负（进 8 失 15，场均 0.62 分）。攻防强度（1.0=联赛均值）：埃弗顿 攻 1.01 / 防 1.06（净 0.95）；桑德兰 攻 0.88 / 防 1.06（净 0.82）。 看点：四个看点均未命中，本场暂无冷门苗头提示。 均衡度：赔率方差 1.042、极差比 2.31（高度均衡阈值 &lt;0.3 / &lt;1.5，未落入则不触发“平局被低估”提示）。 <b>系统口径：无价值注、不下注</b>；伤停表为空属数据缺失、官方首发未公布，开球前约 1 小时重点看首发名单与伤停源是否恢复。</div>
+<p class="small">天气备注：降雨明显：场地湿滑，传球失误率上升，节奏可能放慢（历史进球略降）；强风（≥30km/h）：长传/角球/定位球精度下降，利于低节奏打法</p>
+</div></div>
+<div class="match">
+<div class="hd"><h2>8. 赫尔城 vs 利物浦</h2><div class="small">12-27 01:30 北京时间 ｜ MKM Stadium ｜ 中雨 5.1–13.0℃ 风 32.4 km/h 降雨概率 100% ｜ 无官方首发</div></div>
+<div class="bd">
+<div class="grid3">
+<div class="kv"><b>融合首选</b><div class="v">客胜 64.5%</div><div class="bar"><i class="h" style="width:15.6%"></i><i class="d" style="width:19.9%"></i><i class="a" style="width:64.5%"></i></div><div class="small">主 15.6% · 平 19.9% · 客 64.5%</div></div>
+<div class="kv"><b>预期进球（融合 / DC）</b><div class="v">1.05 : 2.25</div><div class="small">DC 1.268 : 1.445 · 总 3.31 / 2.71</div></div>
+<div class="kv"><b>亚盘 Pinnacle 客让 1.25</b><div class="v">主 1.86 / 客 2.05</div><div class="small">模型同盘：主 47.3% · 走 11.0% · 客 41.7%</div></div>
+</div>
+<h3>8.1 概率（%）</h3>
+<table><thead><tr><th>口径</th><th class="num">主胜</th><th class="num">平局</th><th class="num">客胜</th><th>首选</th></tr></thead><tbody>
+<tr><td>Dixon-Coles</td><td class="num">32.02</td><td class="num">27.83</td><td class="num">40.15</td><td>客胜</td></tr>
+<tr><td>Elo-Poisson</td><td class="num">33.80</td><td class="num">25.54</td><td class="num">40.66</td><td>客胜</td></tr>
+<tr><td>泊松</td><td class="num">39.63</td><td class="num">27.45</td><td class="num">32.92</td><td>主胜</td></tr>
+<tr><td>Kalman</td><td class="num">38.63</td><td class="num">25.59</td><td class="num">35.78</td><td>主胜</td></tr>
+<tr><td>市场（多庄 Shin 去水）</td><td class="num">14.83</td><td class="num">19.53</td><td class="num">65.65</td><td>客胜</td></tr>
+<tr><td><b>融合</b></td><td class="num"><b>15.62</b></td><td class="num"><b>19.89</b></td><td class="num"><b>64.48</b></td><td><b>客胜</b></td></tr>
+</tbody></table>
+<p class="small">均价 6.127 / 4.742 / 1.475（抽水 5.21%），最高价 6.97 / 5.08 / 1.53。融合较市场：主 +0.79pp / 平 +0.36pp / 客 -1.17pp。四项统计模型在「客胜」上：DC 40.1% / Elo-Poisson 40.7% / 泊松 32.9% / Kalman 35.8%（市场 65.7%）。</p>
+<h3>8.2 进球 · 大小球 · 比分</h3>
+<table><tbody>
+<tr><th style="width:150px">DC 射正速率层</th><td>进球口径 1.273 : 1.147 ＋ 射正口径 1.262 : 1.820（50/50）→ 合成 <b>1.268 : 1.445</b>（rate_layer，射正换算 0.3239）</td></tr>
+<tr><th>大小球 2.5</th><td>融合/市场反解 <b>大 64.16%</b> ／ 小 35.84%；DC <b>50.94%</b>（差 -13.22pp）；1.5 大 84.99%、3.5 大 42.08%、4.5 大 23.84%</td></tr>
+<tr><th>双方进球</th><td>是 58.99% / 否 41.01%（DC 56.00% / 44.00%）</td></tr>
+<tr><th>最可能比分</th><td><b>1-2</b> 9.80%、1-1 9.48%、0-2 9.33%、0-1 7.49%、1-3 7.36%、0-3 7.01%</td></tr>
+<tr><th>亚盘判断</th><td>模型同盘：主 47.28% / 走 11.01% / 客 41.71%；模型连续公平线 1.12（与市场线差 -0.13 球）；系统 AH EV：主 -1.05%、客 -3.48%</td></tr>
+</tbody></table>
+<h3>8.3 基本面与伤停</h3>
+<div class="grid2"><div>
+<p><span class="tag blue">积分榜</span>赫尔城 第 9（24 分 / 16 场，场均 1.50）｜利物浦 第 4（29 分 / 16 场，场均 1.81）</p>
+<p><span class="tag blue">主客场</span>赫尔城 主场 8 场 3 胜 5 平 0 负 12:6（场均 1.75 分）；利物浦 客场 7 场 4 胜 2 平 1 负 11:8（场均 2.00 分）</p>
+<p><span class="tag blue">近 6 轮</span>赫尔城 客L 1-2 Man City、主W 2-0 Tottenham、客W 2-0 Bournemouth、主D 1-1 Nott&#x27;m Forest、客W 3-2 Crystal Palace、主W 2-0 Brighton；利物浦 主W 2-1 Tottenham、主D 0-0 Leeds、客L 0-3 Chelsea、主W 2-1 Sunderland、客D 1-1 Everton、主W 4-0 Man United</p>
+<p><span class="tag">攻防</span>攻/防/净：赫尔城 1.095 / 0.992 / 1.104 ｜ 利物浦 1.456 / 0.957 / 1.522（1.0=联赛均值）</p>
+</div><div>
+<p><span class="tag red">伤停缺失</span>伤停表为空（sportsgambler 本轮仅抓到法甲）→ <b>数据缺失、不等于无伤停</b></p>
+<p><span class="tag">看点</span>四个看点均未命中，本场暂无冷门苗头提示。</p>
+<p><span class="tag">均衡度</span>方差 3.804、极差比 4.154（高度均衡阈值 &lt;0.3 / &lt;1.5）</p>
+<p><span class="tag">情报</span>新闻 7 条（主 1 / 客 6）：赫尔城 涉及近期竞技状态（偏利好）；利物浦 涉及转会传闻；利物浦、巴塞罗那 涉及转会传闻；涉及近期竞技状态（偏利好）</p>
+</div></div>
+<div class="hl"><b>读法</b>：融合首选 <b>客胜 64.5%</b>（主 15.6 / 平 19.9 / 客 64.5），市场隐含 客胜 65.7%（偏差 -1.2pp；权重 0.95 在市场，两者几乎重合）。 四项统计模型首选：DC 客胜 40.1%、Elo-Poisson 客胜 40.7%、泊松 主胜 39.6%、Kalman 主胜 38.6%。 进球侧：预期进球 1.05 : 2.25（总 3.31），2.5 大 64.2%（DC 50.9%，-13.2pp），BTTS 59.0%，最可能比分 1-2（9.8%）。 盘口：Pinnacle 客让 1.25（主 1.86 / 客 2.05），模型同盘 主 47.3% / 走 11.0% / 客 41.7%；模型连续公平线 1.12（与市场线差 -0.13 球）；AH EV 主 -1.05% / 客 -3.48%。 基本面：赫尔城 第 9（24 分 / 16 场，场均 1.50）｜利物浦 第 4（29 分 / 16 场，场均 1.81）。赫尔城 主场 8 场 3 胜 5 平 0 负（进 12 失 6，场均 1.75 分）；利物浦 客场 7 场 4 胜 2 平 1 负（进 11 失 8，场均 2.00 分）。攻防强度（1.0=联赛均值）：赫尔城 攻 1.09 / 防 0.99（净 1.10）；利物浦 攻 1.46 / 防 0.96（净 1.52）。 看点：四个看点均未命中，本场暂无冷门苗头提示。 均衡度：赔率方差 3.804、极差比 4.154（高度均衡阈值 &lt;0.3 / &lt;1.5，未落入则不触发“平局被低估”提示）。 <b>系统口径：无价值注、不下注</b>；伤停表为空属数据缺失、官方首发未公布，开球前约 1 小时重点看首发名单与伤停源是否恢复。</div>
+<p class="small">天气备注：降雨明显：场地湿滑，传球失误率上升，节奏可能放慢（历史进球略降）；强风（≥30km/h）：长传/角球/定位球精度下降，利于低节奏打法</p>
+</div></div>
+<div class="match">
+<div class="hd"><h2>9. 纽卡斯尔联 vs 曼城</h2><div class="small">12-27 04:00 北京时间 ｜ St James&#x27; Park ｜ 毛毛雨 5.4–13.5℃ 风 31.7 km/h 降雨概率 100% ｜ 无官方首发</div></div>
+<div class="bd">
+<div class="grid3">
+<div class="kv"><b>融合首选</b><div class="v">客胜 50.6%</div><div class="bar"><i class="h" style="width:25.6%"></i><i class="d" style="width:23.8%"></i><i class="a" style="width:50.6%"></i></div><div class="small">主 25.6% · 平 23.8% · 客 50.6%</div></div>
+<div class="kv"><b>预期进球（融合 / DC）</b><div class="v">1.30 : 1.88</div><div class="small">DC 1.255 : 1.691 · 总 3.19 / 2.95</div></div>
+<div class="kv"><b>亚盘 Pinnacle 客让 0.5</b><div class="v">主 1.95 / 客 1.95</div><div class="small">模型同盘：主 50.0% · 走 0.0% · 客 50.0%</div></div>
+</div>
+<h3>9.1 概率（%）</h3>
+<table><thead><tr><th>口径</th><th class="num">主胜</th><th class="num">平局</th><th class="num">客胜</th><th>首选</th></tr></thead><tbody>
+<tr><td>Dixon-Coles</td><td class="num">27.44</td><td class="num">25.94</td><td class="num">46.62</td><td>客胜</td></tr>
+<tr><td>Elo-Poisson</td><td class="num">28.42</td><td class="num">24.97</td><td class="num">46.61</td><td>客胜</td></tr>
+<tr><td>泊松</td><td class="num">28.17</td><td class="num">23.16</td><td class="num">48.67</td><td>客胜</td></tr>
+<tr><td>Kalman</td><td class="num">29.82</td><td class="num">25.13</td><td class="num">45.06</td><td>客胜</td></tr>
+<tr><td>市场（多庄 Shin 去水）</td><td class="num">25.49</td><td class="num">23.70</td><td class="num">50.81</td><td>客胜</td></tr>
+<tr><td><b>融合</b></td><td class="num"><b>25.63</b></td><td class="num"><b>23.76</b></td><td class="num"><b>50.61</b></td><td><b>客胜</b></td></tr>
+</tbody></table>
+<p class="small">均价 3.687 / 3.951 / 1.895（抽水 5.20%），最高价 4.0 / 4.2 / 1.99。融合较市场：主 +0.14pp / 平 +0.06pp / 客 -0.20pp。四项统计模型在「客胜」上：DC 46.6% / Elo-Poisson 46.6% / 泊松 48.7% / Kalman 45.1%（市场 50.8%）。</p>
+<h3>9.2 进球 · 大小球 · 比分</h3>
+<table><tbody>
+<tr><th style="width:150px">DC 射正速率层</th><td>进球口径 1.295 : 1.782 ＋ 射正口径 1.217 : 1.680（50/50）→ 合成 <b>1.255 : 1.730</b>（rate_layer，射正换算 0.3239）</td></tr>
+<tr><th>大小球 2.5</th><td>融合/市场反解 <b>大 61.73%</b> ／ 小 38.27%；DC <b>56.47%</b>（差 -5.26pp）；1.5 大 83.62%、3.5 大 39.45%、4.5 大 21.70%</td></tr>
+<tr><th>双方进球</th><td>是 62.69% / 否 37.31%（DC 59.33% / 40.67%）</td></tr>
+<tr><th>最可能比分</th><td><b>1-1</b> 11.06%、1-2 9.54%、0-2 7.32%、0-1 6.86%、2-1 6.62%、2-2 6.23%</td></tr>
+<tr><th>亚盘判断</th><td>模型同盘：主 49.96% / 走 0.00% / 客 50.04%；模型连续公平线 0.50（与市场线差 +0.00 球）；系统 AH EV：主 -2.58%、客 -2.42%</td></tr>
+</tbody></table>
+<h3>9.3 基本面与伤停</h3>
+<div class="grid2"><div>
+<p><span class="tag blue">积分榜</span>纽卡斯尔联 第 8（25 分 / 16 场，场均 1.56）｜曼城 第 2（31 分 / 16 场，场均 1.94）</p>
+<p><span class="tag blue">主客场</span>纽卡斯尔联 主场 8 场 2 胜 3 平 3 负 10:11（场均 1.12 分）；曼城 客场 7 场 3 胜 2 平 2 负 13:9（场均 1.57 分）</p>
+<p><span class="tag blue">近 6 轮</span>纽卡斯尔联 客W 4-1 Brentford、客W 3-0 Ipswich、主L 0-1 Sunderland、主W 2-1 Man United、客W 1-0 Brighton、主D 2-2 Arsenal；曼城 主W 2-1 Hull、主D 3-3 Chelsea、客D 1-1 Brentford、主W 2-0 Leeds、客D 2-2 Arsenal、主D 1-1 Fulham</p>
+<p><span class="tag amber">交锋</span>2026-02-21 Man City 2-1 Newcastle；2025-11-22 Newcastle 2-1 Man City；2025-02-15 Man City 4-0 Newcastle；2024-09-28 Newcastle 1-1 Man City</p>
+<p><span class="tag">攻防</span>攻/防/净：纽卡斯尔联 1.254 / 1.100 / 1.140 ｜ 曼城 1.573 / 0.828 / 1.900（1.0=联赛均值）</p>
+</div><div>
+<p><span class="tag red">伤停缺失</span>伤停表为空（sportsgambler 本轮仅抓到法甲）→ <b>数据缺失、不等于无伤停</b></p>
+<p><span class="tag">看点</span>四个看点均未命中，本场暂无冷门苗头提示。</p>
+<p><span class="tag">均衡度</span>方差 0.834、极差比 2.085（高度均衡阈值 &lt;0.3 / &lt;1.5）</p>
+<p><span class="tag">情报</span>新闻 5 条（主 1 / 客 4）：纽卡斯尔联、利物浦 有相关报道；曼城 涉及主帅或教练组动向；曼城 涉及转会传闻</p>
+</div></div>
+<div class="hl"><b>读法</b>：融合首选 <b>客胜 50.6%</b>（主 25.6 / 平 23.8 / 客 50.6），市场隐含 客胜 50.8%（偏差 -0.2pp；权重 0.95 在市场，两者几乎重合）。 四项统计模型首选：DC 客胜 46.6%、Elo-Poisson 客胜 46.6%、泊松 客胜 48.7%、Kalman 客胜 45.1%。 模型一致性：各模型方向一致（均指向「客胜」，结论稳健）。 进球侧：预期进球 1.30 : 1.88（总 3.19），2.5 大 61.7%（DC 56.5%，-5.3pp），BTTS 62.7%，最可能比分 1-1（11.1%）。 盘口：Pinnacle 客让 0.5（主 1.95 / 客 1.95），模型同盘 主 50.0% / 走 0.0% / 客 50.0%；模型连续公平线 0.50（与市场线差 +0.00 球）；AH EV 主 -2.58% / 客 -2.42%。 基本面：纽卡斯尔联 第 8（25 分 / 16 场，场均 1.56）｜曼城 第 2（31 分 / 16 场，场均 1.94）。纽卡斯尔联 主场 8 场 2 胜 3 平 3 负（进 10 失 11，场均 1.12 分）；曼城 客场 7 场 3 胜 2 平 2 负（进 13 失 9，场均 1.57 分）。攻防强度（1.0=联赛均值）：纽卡斯尔联 攻 1.25 / 防 1.10（净 1.14）；曼城 攻 1.57 / 防 0.83（净 1.90）。 看点：四个看点均未命中，本场暂无冷门苗头提示。 均衡度：赔率方差 0.834、极差比 2.085（高度均衡阈值 &lt;0.3 / &lt;1.5，未落入则不触发“平局被低估”提示）。 <b>系统口径：无价值注、不下注</b>；伤停表为空属数据缺失、官方首发未公布，开球前约 1 小时重点看首发名单与伤停源是否恢复。</div>
+<p class="small">天气备注：降雨明显：场地湿滑，传球失误率上升，节奏可能放慢（历史进球略降）；强风（≥30km/h）：长传/角球/定位球精度下降，利于低节奏打法</p>
+</div></div>
+<div class="card">
+<h2>附录：其余 47 场有价场次（不在今晚窗口）</h2>
+<table><thead><tr><th>北京时间</th><th>联赛</th><th>比赛</th><th class="num">融合 主/平/客</th><th>首选</th><th>市场首选</th><th class="num">2.5 大（模型/市场）</th><th>亚盘</th></tr></thead><tbody>
+<tr><td>12-27 22:00</td><td>英超</td><td>考文垂 vs 切尔西</td><td class="num">19.9 / 21.9 / 58.2</td><td>客胜</td><td>客胜</td><td class="num">60.4% / 62.1%</td><td>客让 0.75</td></tr>
+<tr><td>12-28 00:30</td><td>英超</td><td>曼联 vs 诺丁汉森林</td><td class="num">47.0 / 25.1 / 28.0</td><td>主胜</td><td>主胜</td><td class="num">58.7% / 56.2%</td><td>主让 0.5</td></tr>
+<tr><td>12-28 03:00</td><td>英超</td><td>水晶宫 vs 阿森纳</td><td class="num">12.0 / 18.8 / 69.3</td><td>客胜</td><td>客胜</td><td class="num">59.9% / 49.5%</td><td>客让 1.25</td></tr>
+<tr><td>12-30 03:30</td><td>英超</td><td>托特纳姆热刺 vs 布莱顿</td><td class="num">37.2 / 26.8 / 35.9</td><td>主胜</td><td>主胜</td><td class="num">53.9% / 51.3%</td><td>平手(0)</td></tr>
+<tr><td>12-30 03:30</td><td>英超</td><td>赫尔城 vs 利兹联</td><td class="num">19.9 / 25.7 / 54.4</td><td>客胜</td><td>客胜</td><td class="num">46.4% / 42.8%</td><td>客让 0.75</td></tr>
+<tr><td>12-30 04:15</td><td>英超</td><td>埃弗顿 vs 曼城</td><td class="num">19.6 / 22.5 / 57.9</td><td>客胜</td><td>客胜</td><td class="num">59.2% / 49.8%</td><td>客让 0.75</td></tr>
+<tr><td>01-02 19:30</td><td>意甲</td><td>卡利亚里 vs 热那亚</td><td class="num">34.8 / 31.4 / 33.9</td><td>主胜</td><td>主胜</td><td class="num">38.1% / 37.5%</td><td>平手(0)</td></tr>
+<tr><td>01-02 21:00</td><td>西甲</td><td>巴列卡诺 vs 马德里竞技</td><td class="num">20.8 / 24.1 / 55.1</td><td>客胜</td><td>客胜</td><td class="num">55.5% / 47.1%</td><td>客让 0.75</td></tr>
+<tr><td>01-02 22:00</td><td>意甲</td><td>佛罗伦萨 vs 拉齐奥</td><td class="num">27.9 / 24.6 / 47.5</td><td>客胜</td><td>客胜</td><td class="num">58.2% / 51.8%</td><td>客让 0.25</td></tr>
+<tr><td>01-02 22:00</td><td>意甲</td><td>都灵 vs 威尼斯</td><td class="num">42.6 / 28.3 / 29.1</td><td>主胜</td><td>主胜</td><td class="num">47.2% / 43.5%</td><td>主让 0.25</td></tr>
+<tr><td>01-02 23:15</td><td>西甲</td><td>莱万特 vs 瓦伦西亚</td><td class="num">37.8 / 28.1 / 34.0</td><td>主胜</td><td>主胜</td><td class="num">48.7% / 45.9%</td><td>平手(0)</td></tr>
+<tr><td>01-03 00:00</td><td>法甲</td><td>布雷斯特 vs 马赛</td><td class="num">35.9 / 26.3 / 37.8</td><td>客胜</td><td>客胜</td><td class="num">55.8% / 58.4%</td><td>平手(0)</td></tr>
+<tr><td>01-03 01:00</td><td>意甲</td><td>罗马 vs 弗罗西诺内</td><td class="num">67.8 / 16.7 / 15.5</td><td>主胜</td><td>主胜</td><td class="num">78.0% / 76.6%</td><td>主让 1.5</td></tr>
+<tr><td>01-03 01:30</td><td>西甲</td><td>皇家社会 vs 奥萨苏纳</td><td class="num">57.8 / 22.8 / 19.4</td><td>主胜</td><td>主胜</td><td class="num">57.3% / 51.4%</td><td>主让 0.75</td></tr>
+<tr><td>01-03 03:45</td><td>意甲</td><td>蒙扎 vs AC米兰</td><td class="num">19.5 / 24.3 / 56.2</td><td>客胜</td><td>客胜</td><td class="num">53.5% / 55.1%</td><td>客让 0.75</td></tr>
+<tr><td>01-03 04:00</td><td>西甲</td><td>西班牙人 vs 巴塞罗那</td><td class="num">7.3 / 12.5 / 80.2</td><td>客胜</td><td>客胜</td><td class="num">73.8% / 62.1%</td><td>客让 2</td></tr>
+<tr><td>01-03 04:00</td><td>法甲</td><td>摩纳哥 vs 尼斯</td><td class="num">49.5 / 25.2 / 25.3</td><td>主胜</td><td>主胜</td><td class="num">56.3% / 59.0%</td><td>主让 0.5</td></tr>
+<tr><td>01-03 04:00</td><td>法甲</td><td>图卢兹 vs 昂热</td><td class="num">64.1 / 20.6 / 15.2</td><td>主胜</td><td>主胜</td><td class="num">59.5% / 48.9%</td><td>主让 1</td></tr>
+<tr><td>01-03 04:00</td><td>法甲</td><td>洛里昂 vs 欧塞尔</td><td class="num">55.5 / 25.1 / 19.4</td><td>主胜</td><td>主胜</td><td class="num">48.2% / 44.9%</td><td>主让 0.75</td></tr>
+<tr><td>01-03 04:00</td><td>法甲</td><td>特鲁瓦 vs 雷恩</td><td class="num">26.2 / 24.8 / 49.0</td><td>客胜</td><td>客胜</td><td class="num">58.6% / 57.8%</td><td>客让 0.5</td></tr>
+<tr><td>01-03 19:30</td><td>意甲</td><td>国际米兰 vs 萨索洛</td><td class="num">79.5 / 12.8 / 7.8</td><td>主胜</td><td>主胜</td><td class="num">72.2% / 72.8%</td><td>主让 2</td></tr>
+<tr><td>01-03 21:00</td><td>西甲</td><td>比利亚雷亚尔 vs 塞维利亚</td><td class="num">50.4 / 24.4 / 25.3</td><td>主胜</td><td>主胜</td><td class="num">58.6% / 55.6%</td><td>主让 0.5</td></tr>
+<tr><td>01-03 22:00</td><td>意甲</td><td>乌迪内斯 vs 亚特兰大</td><td class="num">28.3 / 25.5 / 46.2</td><td>客胜</td><td>客胜</td><td class="num">57.9% / 55.7%</td><td>客让 0.25</td></tr>
+<tr><td>01-03 22:00</td><td>意甲</td><td>科莫 vs 莱切</td><td class="num">75.7 / 15.4 / 8.8</td><td>主胜</td><td>主胜</td><td class="num">63.9% / 46.6%</td><td>主让 1.75</td></tr>
+<tr><td>01-03 22:00</td><td>法甲</td><td>勒芒 vs 里昂</td><td class="num">23.5 / 26.4 / 50.1</td><td>客胜</td><td>客胜</td><td class="num">49.4% / 53.5%</td><td>客让 0.5</td></tr>
+<tr><td>01-03 23:15</td><td>西甲</td><td>皇家马德里 vs 赫塔菲</td><td class="num">88.3 / 8.3 / 3.4</td><td>主胜</td><td>主胜</td><td class="num">71.9% / 51.8%</td><td>主让 2.5</td></tr>
+<tr><td>01-04 00:15</td><td>法甲</td><td>巴黎FC vs 勒阿弗尔</td><td class="num">71.9 / 17.6 / 10.5</td><td>主胜</td><td>主胜</td><td class="num">61.2% / 48.5%</td><td>主让 1.5</td></tr>
+<tr><td>01-04 00:15</td><td>法甲</td><td>里尔 vs 斯特拉斯堡</td><td class="num">50.0 / 26.4 / 23.6</td><td>主胜</td><td>主胜</td><td class="num">49.6% / 50.4%</td><td>主让 0.5</td></tr>
+<tr><td>01-04 01:00</td><td>意甲</td><td>帕尔马 vs 那不勒斯</td><td class="num">12.1 / 19.1 / 68.8</td><td>客胜</td><td>客胜</td><td class="num">58.1% / 40.1%</td><td>客让 1.25</td></tr>
+<tr><td>01-04 01:30</td><td>西甲</td><td>桑坦德竞技 vs 毕尔巴鄂竞技</td><td class="num">23.2 / 22.5 / 54.3</td><td>客胜</td><td>客胜</td><td class="num">63.9% / 62.8%</td><td>客让 0.75</td></tr>
+<tr><td>01-04 01:30</td><td>西甲</td><td>马拉加 vs 埃尔切</td><td class="num">36.6 / 26.5 / 36.8</td><td>客胜</td><td>主胜</td><td class="num">54.4% / 48.5%</td><td>平手(0)</td></tr>
+<tr><td>01-04 03:45</td><td>意甲</td><td>博洛尼亚 vs 尤文图斯</td><td class="num">25.9 / 28.4 / 45.8</td><td>客胜</td><td>客胜</td><td class="num">44.0% / 41.3%</td><td>客让 0.5</td></tr>
+<tr><td>01-04 03:45</td><td>法甲</td><td>朗斯 vs 巴黎圣日耳曼</td><td class="num">20.2 / 20.9 / 58.9</td><td>客胜</td><td>客胜</td><td class="num">66.9% / 59.0%</td><td>客让 1</td></tr>
+<tr><td>01-04 04:00</td><td>西甲</td><td>塞尔塔 vs 拉科鲁尼亚</td><td class="num">51.7 / 26.1 / 22.2</td><td>主胜</td><td>主胜</td><td class="num">47.4% / 48.8%</td><td>主让 0.5</td></tr>
+<tr><td>01-05 04:00</td><td>西甲</td><td>皇家贝蒂斯 vs 阿拉维斯</td><td class="num">57.4 / 22.6 / 19.9</td><td>主胜</td><td>主胜</td><td class="num">57.0% / 50.9%</td><td>主让 0.75</td></tr>
+<tr><td>01-06 01:30</td><td>意甲</td><td>威尼斯 vs 罗马</td><td class="num">15.6 / 20.2 / 64.3</td><td>客胜</td><td>客胜</td><td class="num">60.5% / 50.7%</td><td>客让 1</td></tr>
+<tr><td>01-06 01:30</td><td>意甲</td><td>热那亚 vs 蒙扎</td><td class="num">41.4 / 28.1 / 30.6</td><td>主胜</td><td>主胜</td><td class="num">45.6% / 47.2%</td><td>主让 0.25</td></tr>
+<tr><td>01-06 03:45</td><td>意甲</td><td>AC米兰 vs 佛罗伦萨</td><td class="num">54.4 / 23.9 / 21.7</td><td>主胜</td><td>主胜</td><td class="num">54.3% / 53.6%</td><td>主让 0.75</td></tr>
+<tr><td>01-09 03:30</td><td>德甲</td><td>多特蒙德 vs 美因茨</td><td class="num">59.5 / 21.2 / 19.4</td><td>主胜</td><td>主胜</td><td class="num">62.7% / 59.5%</td><td>主让 0.75</td></tr>
+<tr><td>01-09 22:30</td><td>德甲</td><td>科隆 vs 弗赖堡</td><td class="num">31.5 / 26.1 / 42.4</td><td>客胜</td><td>客胜</td><td class="num">55.5% / 54.6%</td><td>客让 0.25</td></tr>
+<tr><td>01-09 22:30</td><td>德甲</td><td>斯图加特 vs 奥格斯堡</td><td class="num">52.7 / 20.7 / 26.6</td><td>主胜</td><td>主胜</td><td class="num">72.6% / 70.4%</td><td>主让 0.75</td></tr>
+<tr><td>01-09 22:30</td><td>德甲</td><td>法兰克福 vs 沙尔克04</td><td class="num">60.9 / 20.4 / 18.7</td><td>主胜</td><td>主胜</td><td class="num">66.0% / 60.2%</td><td>主让 1</td></tr>
+<tr><td>01-09 22:30</td><td>德甲</td><td>霍芬海姆 vs 埃尔弗斯贝格</td><td class="num">58.1 / 20.2 / 21.7</td><td>主胜</td><td>主胜</td><td class="num">72.6% / 69.7%</td><td>主让 1</td></tr>
+<tr><td>01-09 22:30</td><td>德甲</td><td>帕德博恩 vs 莱比锡红牛</td><td class="num">17.5 / 18.1 / 64.4</td><td>客胜</td><td>客胜</td><td class="num">73.1% / 64.5%</td><td>客让 1.25</td></tr>
+<tr><td>01-10 01:30</td><td>德甲</td><td>门兴格拉德巴赫 vs 拜仁慕尼黑</td><td class="num">11.8 / 14.9 / 73.4</td><td>客胜</td><td>客胜</td><td class="num">75.5% / 76.2%</td><td>客让 1.5</td></tr>
+<tr><td>01-10 22:30</td><td>德甲</td><td>云达不来梅 vs 柏林联合</td><td class="num">61.2 / 20.6 / 18.1</td><td>主胜</td><td>主胜</td><td class="num">62.3% / 54.5%</td><td>主让 1</td></tr>
+<tr><td>01-11 00:30</td><td>德甲</td><td>汉堡 vs 勒沃库森</td><td class="num">15.8 / 18.5 / 65.7</td><td>客胜</td><td>客胜</td><td class="num">69.5% / 60.2%</td><td>客让 1.25</td></tr>
+</tbody></table>
+<p class="small">全部为冬歇后远期盘（最早 01-02 西甲/意甲），赔率新鲜度与临场 1X2 不可同日而语，仅作目录参考。</p>
+</div>
+<div class="card"><h2>口径与局限</h2><ol class="small">
+<li><b>融合 ≈ 市场</b>：权重 市场 0.95 + DC/Elo/泊松/Kalman 各 0.013；统计侧观点看 DC / Elo-Poisson / 泊松 / Kalman 四列。</li>
+<li><b>赔率时点</b>：12-26 12:35 CST 全市场快照（h2h/totals/spreads），<b>不是收盘价</b>；离开球还有 7.5–15.5 小时。余额 134 → 生效槽 13:00 / 20:30 / 01:30，开球前 20:30 / 01:30 槽还会再抓 h2h。</li>
+<li><b>伤停表缺失</b>：sportsgambler 本轮只抓到法甲（84 行全 F1），英超七场伤停表为 null → 按“数据缺失”标注，不解读为伤停清零；伤停/情报对 λ 的修正只作用在 DC。</li>
+<li><b>官方首发不进入概率</b>：只展示；七场均未公布（预计开球前约 1 小时）。</li>
+<li><b>价值注通道已停用</b>（2026-12-21 清理：0.95 市场权重下阈值不可达、8 季 0 次触发）→ 七场 <code>value_bets</code> 全空，系统口径就是<b>不下注</b>，不是“七场都扫了一遍没机会”。</li>
+<li><b>亚盘 EV 不可当信号</b>：8 季 12,457 场回测按 AH EV 排序下注 ROI −5.8%（t=−3.1），只作一致性参考。</li>
+<li><b>天气不进入概率</b>：七场都有雨（100%），notes 提到湿滑/强风可能压低进球，但画像里 weather 各队均 50 中性 → 不要把它当进球下调理由。</li>
+<li><b>统计侧与市场分歧</b>：DC 在个别场次离市场很远（见 §1），但融合 0.95 权重在市场，差异只体现在 DC 列。</li>
+<li><b>单日 7 场、90 分钟方差极大</b>：本报告是方向性概率与结构读数，<b>不构成投注建议</b>。</li>
+<li><b>训练数据修复记录（本轮）</b>：13:02 首版 payload 的训练集里，意甲/德甲/法甲缺 12 月赛果（I1 138 场 vs 应 160、D1 102 vs 126、F1 102 vs 126），原因是 football-data 更新滞后 + 回填缓存被并发空响应污染 + <code>_download</code> 曾把 2627_F1.csv 写成 0 字节、冬歇期重下旧版覆盖回填成果。已修：① 回填缓存不再信任“CSV 里没有、缓存说有赛”的条目；② 回填结果被旧版覆盖后自动重查补齐（意甲 +22、德甲 +24、法甲 +24）；③ 下载增加空体/坏体校验与“远端更旧则拒收”。定版 payload 训练 8 季 <b>13,169 场</b>，英超 160 场未变。</li>
+</ol></div>
+<footer>数据：big5-predictor <code>_payload.json</code>（generated_at 2026-12-26 13:42:36）｜赔率：The Odds API 2026-12-26 12:35 CST 快照（5 联赛全市场，余额 134）｜伤停：sportsgambler（本轮仅法甲）｜天气：本轮抓取。本文件自包含，无外部依赖。</footer>
+</div>
+</body>
+</html>

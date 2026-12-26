@@ -113,6 +113,9 @@ def _team_zh(name):
     return TEAM_ZH.get(" ".join(norm_name(name).split()), name)
 
 
+STARTED_GRACE_SEC = 4 * 3600  # 开球后仍纳入发现的宽限（覆盖进行中/刚终场）
+
+
 def discover_matches(hours=12, leagues=None, max_matches=6, log=print):
     """自动发现未来 hours 小时内 LEAGUE_INFO 各联赛的 Polymarket 主盘（H/D/A 三个 moneyline 市场）。
 
@@ -149,7 +152,8 @@ def discover_matches(hours=12, leagues=None, max_matches=6, log=print):
                 ko = parse_iso(gs or ev.get("endDate")).timestamp()
             except Exception:
                 continue
-            if ko < now + 60 or ko > now + hours * 3600:
+            # 已开球但仍在进行（或刚结束）的场次也要发现：monitor 在开球后才启动时不能漏掉正在踢的比赛
+            if ko < now - STARTED_GRACE_SEC or ko > now + hours * 3600:
                 continue
             title = ev.get("title") or ""
             home_t, away_t = (title.split(" vs. ", 1) + ["", ""])[:2]

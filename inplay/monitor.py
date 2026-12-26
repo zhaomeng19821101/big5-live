@@ -122,7 +122,9 @@ def discover_matches(hours=12, leagues=None, max_matches=6, log=print):
     默认只扫五大联赛（group=top5）；扩展联赛（GRE1/POR1，group=extra）只在 leagues 里显式点名时才扫。
     """
     now = time.time()
-    lo = datetime.fromtimestamp(now, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # Gamma 的 end_date_min 过滤的是事件 endDate（足球事件 = 开球时刻），所以下界要回退宽限窗口，
+    # 否则开球后发现不了进行中的场次（2026-12-26 实测：ast-lee endDate=12:30Z，now 之后查询直接漏掉）。
+    lo = datetime.fromtimestamp(now - STARTED_GRACE_SEC, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     hi = datetime.fromtimestamp(now + hours * 3600, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = []
     for lg, info in LEAGUE_INFO.items():

@@ -61,10 +61,70 @@ CTYPES = {
     ".jpg": "image/jpeg",
 }
 
+# ---- PWA（手机"添加到主屏幕 / 安装应用"）----
+ASSETS = BASE / "assets"
+MANIFEST = {
+    "name": "滚球 Live · 五大联赛实时分析",
+    "short_name": "滚球Live",
+    "description": "五大联赛滚球实时：比分、市场与模型概率、趋势提示、文字直播、预测报告",
+    "lang": "zh-CN",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#0a1120",
+    "theme_color": "#0a1120",
+    "icons": [
+        {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    ],
+}
+SW_JS = r"""/* 滚球 Live PWA service worker：壳缓存 + 实时数据永不缓存 */
+const CACHE = 'big5-live-v1';
+const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys()
+    .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+  if (u.origin !== self.location.origin) return;
+  /* 实时数据：不缓存、不拦截 */
+  if (u.pathname.endsWith('/status.json') || u.pathname.endsWith('/summary.json')
+      || u.pathname === '/matches' || u.pathname.startsWith('/match/')) return;
+  e.respondWith(
+    fetch(req).then((r) => {
+      if (r && r.ok && (u.pathname === '/' || u.pathname.endsWith('/live.html')
+          || u.pathname === '/manifest.webmanifest' || /\.(png|webmanifest|js)$/.test(u.pathname))) {
+        const cp = r.clone();
+        caches.open(CACHE).then((c) => c.put(req, cp)).catch(() => {});
+      }
+      return r;
+    }).catch(() => caches.match(req).then((m) => m || (req.mode === 'navigate' ? caches.match('/') : null)))
+  );
+});
+"""
+
 PAGE = """<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>滚球实时 · 预览</title>
+<meta name="theme-color" content="#0a1120">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="滚球Live">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root{--bg:#0a1120;--card:#111b2f;--card2:#0d1628;--bd:#1f2d49;--tx:#e8eef9;--mut:#8ea3c2;--h:#4f9cff;--ok:#3ddc97;--warn:#f5c451;--red:#ff5468}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 20% -10%,#13233f 0%,var(--bg) 55%);color:var(--tx);
@@ -92,6 +152,7 @@ h1{margin:0 0 4px;font-size:21px;letter-spacing:.3px}h1 span{color:var(--h)}
 .note{color:var(--mut);font-size:11.5px;line-height:1.7;margin-top:16px}
 .note b{color:#cddaf0;font-weight:600}
 .empty{color:var(--mut);padding:26px 4px;text-align:center}
+@media(max-width:560px){.wrap{padding:16px 12px calc(48px + env(safe-area-inset-bottom))}h1{font-size:19px}.card{padding:12px}}
 </style></head><body><div class="wrap">
 <h1>滚球实时 <span>· 预览</span></h1>
 <div class="sub">临时演示服务器 · 页面内每 4 秒自动刷新 · 只读，不构成投注建议</div>
@@ -101,8 +162,11 @@ __CARDS__
 「回放演示」= 用 12-22 两场真实数据（切尔西–维拉、毕尔巴鄂–贝蒂斯）按时间推进合成，用来提前看滚球界面效果，<b>不是实时</b>；<br>
 「实时」= 比赛日开赛后自动更新的实况，开赛后才会出现在上面。<br>
 「预测报告」= 本机预测系统（五大联赛）赛前生成并推过来的报告页，手机可看正文/PDF。<br>
-页面内容：比分/分钟、市场三向胜平负概率与模型参考线、未来 10 分钟进球与大小球趋势（带 ▲/▼ 增减）、滚动文字直播、技术统计（控球/射门/角球/牌）、概率滚动曲线。</div>
-</div></body></html>"""
+页面内容：比分/分钟、市场三向胜平负概率与模型参考线、未来 10 分钟进球与大小球趋势（带 ▲/▼ 增减）、滚动文字直播、技术统计（控球/射门/角球/牌）、概率滚动曲线。<br>
+<b>手机安装</b>：浏览器菜单「添加到主屏幕 / 安装应用」即可当 App 用（全屏、可离线打开壳页，实时数据仍走网络）。</div>
+</div>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});}</script>
+</body></html>"""
 
 
 def _fmt_minute(m):
@@ -417,7 +481,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", hdrs.pop("Cache-Control", "no-store"))
         for k, v in hdrs.items():
             self.send_header(k, v)
         self.end_headers()
@@ -496,6 +560,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self._send(200, render_index())
         if path in ("/healthz", "/health"):
             return self._send(200, b"ok", "text/plain; charset=utf-8")
+        if path == "/manifest.webmanifest":
+            return self._send(200, json.dumps(MANIFEST, ensure_ascii=False, indent=1).encode("utf-8"),
+                              "application/manifest+json; charset=utf-8")
+        if path == "/sw.js":
+            return self._send(200, SW_JS.encode("utf-8"), "application/javascript; charset=utf-8",
+                              extra={"Service-Worker-Allowed": "/"})
+        if path in ("/icon-192.png", "/icon-512.png", "/icon-maskable-512.png",
+                    "/apple-touch-icon.png", "/favicon-32.png"):
+            fp = ASSETS / path.lstrip("/")
+            if fp.is_file():
+                return self._send(200, fp.read_bytes(), "image/png",
+                                  extra={"Cache-Control": "public, max-age=3600"})
+            return self._send(404, b"not found", "text/plain; charset=utf-8")
         if path == "/matches":
             return self._json(board_matches())
         m = MATCH_RE.match(path)

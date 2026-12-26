@@ -23,8 +23,17 @@ HTML = r"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>滚球直播 · Live</title>
+<meta name="theme-color" content="#0a1120">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="滚球Live">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root{--bg:#0a1120;--card:#111b2f;--card2:#0d1628;--bd:#1f2d49;--tx:#e8eef9;--mut:#8ea3c2;
   --h:#4f9cff;--d:#aab6c8;--a:#ff7a59;--ok:#3ddc97;--warn:#f5c451;--red:#ff5468;--up:#3ddc97;--dn:#ff7a59}
@@ -83,6 +92,22 @@ body{background:radial-gradient(1200px 500px at 20% -10%,#13233f 0%,var(--bg) 55
 .d.up{color:var(--up);border-color:#1c5745}.d.dn{color:var(--dn);border-color:#63382c}.d.flat{color:var(--mut)}
 .cols{display:grid;grid-template-columns:1.05fr 1fr;gap:12px}
 @media(max-width:880px){.cols{grid-template-columns:1fr}.trend{grid-template-columns:repeat(2,1fr)}.pace{grid-template-columns:1fr}.prob{grid-template-columns:repeat(3,1fr)}.card h2{flex-wrap:wrap}.card h2 small{flex-basis:100%;white-space:normal}}
+@media(max-width:560px){
+  .wrap{padding:10px 10px calc(56px + env(safe-area-inset-bottom))}
+  .top h1{font-size:17px}
+  .card{padding:12px 12px;border-radius:13px}
+  .score{font-size:34px}
+  .team{font-size:16px}
+  .score-row{gap:8px}
+  .probs{gap:7px}
+  .pbox{padding:8px 9px}.pbox .v{font-size:21px}.pbox .k{font-size:10.5px}
+  .trend{gap:7px}.tk{padding:8px 9px}.tk .v{font-size:19px}
+  .tabs{position:sticky;top:0;z-index:30;background:rgba(10,17,32,.93);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:7px 0;margin:0 0 10px;border-bottom:1px solid var(--bd)}
+  .tab{padding:7px 10px;font-size:12px}
+  .cmts{max-height:340px}
+  .pk-v{font-size:21px}
+  .pace-h{font-size:12px}
+}
 .cmts{max-height:430px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
 .cmt{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;padding:6px 8px;border-radius:9px;background:var(--card2);border:1px solid transparent}
 .cmt .m{flex:none;min-width:44px;text-align:center;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;font-size:12px}
@@ -399,6 +424,7 @@ $('foot').innerHTML = `趋势概率：未来 10 分钟进球 = 512 场历史基�
 档位对照 2025-26 赛季五大联赛整季场均（射门 25.2 / 射正 8.7 / 犯规 23.4 次；犯规按各联赛自己均值分档），仅作描述、不是判定标准；犯规多≠进球少，射门多≠一定进。<br>
 模型为独立泊松参考线（回测不优于市场）；本页只读，不构成投注建议。`;
 loadSummary().then(()=>{ tick(); setInterval(tick, 4000); });
+if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('/sw.js').catch(()=>{}); }); }
 </script>
 </body>
 </html>

@@ -520,11 +520,20 @@ def _pct3(v):
     return [round(x, 4) for x in vals]
 
 
+PROD_REF_LOCAL = Path(__file__).resolve().parent / "prod_ref.json"
+
+
 def prod_reference(m):
     try:
-        if not PROD_PAYLOAD.exists():
+        # 本地读预测系统完整 payload；部署到 Render 等 Linux 主机时没有那个 Windows 路径，
+        # 改读随代码带上的精简快照 prod_ref.json（只含 home/away/goals/models/odds）。
+        p = None
+        for pp in (PROD_PAYLOAD, PROD_REF_LOCAL):
+            if pp.exists():
+                p = json.loads(pp.read_text(encoding="utf-8"))
+                break
+        if p is None:
             return None
-        p = json.loads(PROD_PAYLOAD.read_text(encoding="utf-8"))
         for f in p.get("leagues", {}).get(m["league"], {}).get("fixtures", []):
             if (_team_like(f.get("home"), m.get("prod_home") or m.get("home") or "")
                     and _team_like(f.get("away"), m.get("prod_away") or m.get("away") or "")):

@@ -477,6 +477,7 @@ TEAM_ALIAS = {
     "man city": "manchester city", "man utd": "manchester united", "man united": "manchester united",
     "spurs": "tottenham hotspur", "wolves": "wolverhampton wanderers",
     "brighton": "brighton hove albion", "forest": "nottingham forest",
+    "nott m forest": "nottingham forest", "nottm forest": "nottingham forest",
     "west ham": "west ham united", "newcastle": "newcastle united", "leeds": "leeds united",
 }
 

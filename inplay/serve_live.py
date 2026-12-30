@@ -706,6 +706,20 @@ def board_match(tag, st, key, m):
         n10 = tr.get("next10_goal_prob")
         if isinstance(n10, (int, float)):
             d["next10"] = round(float(n10) * 100.0)
+    ew = m.get("early_warning")
+    if isinstance(ew, dict) and ew:
+        d["ew"] = 1 if ew.get("triggered") else 0
+        p35 = ew.get("p_big35")
+        if isinstance(p35, (int, float)):
+            d["p35"] = round(float(p35) * 100.0)
+    cb = m.get("odds_combo")
+    if isinstance(cb, dict) and cb:
+        d["cb"] = 1 if cb.get("available") else 0
+        if cb.get("available"):
+            try:
+                d["cev"] = round(float(cb.get("expected_value") or 0.0), 2)
+            except Exception:
+                pass
     return d
 
 

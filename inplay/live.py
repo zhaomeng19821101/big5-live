@@ -255,6 +255,41 @@ function paceBlock(m,H,A){
   return `<div style="margin-bottom:12px"><div class="pace-h">${title}<small>${tip}</small></div><div class="pace">${tiles}</div>${simNote}</div>`;
 }
 
+/* ---------- 提前预警 / 组合参考（研究性，只提示不改概率） ---------- */
+function ewComboCard(m){
+  const ew=m.early_warning, cb=m.odds_combo;
+  if(!ew && !cb) return '';
+  const LBL={home:'主胜',draw:'平局',away:'客胜'};
+  const mk=v=>v?'<span style="color:var(--ok)">✓</span>':'<span style="color:var(--mut)">✗</span>';
+  let h=`<div class="card"><h2>提前预警 · 组合参考 <small>研究性提示，不改模型概率，不构成投注建议</small></h2>`;
+  if(ew){
+    const c=ew.cond||{}, th=ew.thresholds||{}, win=th.minute_window||[60,70], act=!!ew.triggered;
+    h+=`<div class="warnbox" style="${act?'border-color:var(--warn)':''}">${act?esc(ew.message||'⚡ 提前预警：可博大3.5！'):'当前未触发提前预警'}
+      <span style="color:var(--mut);font-size:11.5px"> · 四项全满足才触发：${win[0]}–${win[1]}′ · 总进球≤2 · 剩余λ≥${Number(th.rem_lam!=null?th.rem_lam:2).toFixed(1)} · P(大3.5)&gt;${Math.round((th.p_big35!=null?th.p_big35:0.65)*100)}%</span></div>
+      <div class="trend" style="grid-template-columns:repeat(4,1fr);margin-top:8px">
+        <div class="tk"><div class="k">比赛分钟 ${mk(c.in_window)}</div><div class="v">${ew.minute!=null?Number(ew.minute).toFixed(0)+'′':'—'}</div></div>
+        <div class="tk"><div class="k">已进球 ${mk(c.goals_lt_2_5)}</div><div class="v">${ew.g!=null?ew.g:'—'}</div></div>
+        <div class="tk"><div class="k">剩余 λ ${mk(c.rem_lam_ge_2)}</div><div class="v">${ew.rem_lam!=null?Number(ew.rem_lam).toFixed(2):'—'}</div></div>
+        <div class="tk ${act?'hl':''}"><div class="k">P(大 3.5) ${mk(c.p_big35_gt_0_65)}</div><div class="v">${pct(ew.p_big35)}</div></div>
+      </div>`;
+  }
+  if(cb){
+    const st=cb.stakes||{};
+    h+=`<div style="margin-top:12px;font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.3px">组合参考（模型概率 vs Polymarket 1X2 中间价 · 示例预算 ${cb.budget!=null?Number(cb.budget).toFixed(0):500} 元）</div>`;
+    if(cb.available){
+      const parts=Object.keys(st).map(b=>`<span class="chip">${esc(LBL[b]||b)} <b>${Number(st[b]).toFixed(2)} 元</b></span>`).join(' ');
+      const ev=Number(cb.expected_value||0);
+      h+=`<div style="margin-top:6px">${parts}</div>
+        <div style="color:var(--mut);font-size:12px;margin-top:6px">合计下注 <b style="color:var(--tx)">${Number(cb.total_stake||0).toFixed(2)} 元</b> · 净期望值 <b style="color:${ev>=0?'var(--ok)':'var(--dn)'}">${ev.toFixed(2)} 元</b> · 标准差 ±${Number(cb.std||0).toFixed(2)} 元${cb.scaled?' · 已按总预算等比缩放':''}</div>
+        <div style="color:var(--mut);font-size:12px;margin-top:4px">${esc(cb.strategy||'')}</div>`;
+    } else {
+      h+=`<div class="warnbox" style="margin-top:6px">${esc(cb.reason||'无正期望结果（凯利≤0，不下注）')}</div>`;
+    }
+    h+=`<div style="color:var(--mut);font-size:11px;margin-top:6px;line-height:1.6">${esc(cb.note||'')}</div>`;
+  }
+  return h+`</div>`;
+}
+
 /* ---------- 渲染 ---------- */
 function renderTabs(st){
   const ks = Object.keys(st.matches||{});
@@ -313,6 +348,8 @@ function render(){
     <div style="color:var(--mut);font-size:12px;margin-top:8px">${dl.prev_ts?`对比基准：${esc(fmtClock(dl.prev_ts))}（${dl.prev_minute!=null?Number(dl.prev_minute).toFixed(0)+"′":""}）的快照`:'首个滚球快照，暂无增减'}</div>
     <div style="color:var(--mut);font-size:11.5px;margin-top:5px">阈值带：蓝=偏冷区 · 灰=中性区 · 黄=偏热区，白线=当前值。大 1.5 常年高于 60% 热线上，该线区分度弱，重点看大 2.5 与 next10。</div>`}
   </div>
+
+  ${ewComboCard(m)}
 
   <div class="cols">
     <div class="card">
@@ -422,6 +459,7 @@ $('foot').innerHTML = `趋势概率：未来 10 分钟进球 = 512 场历史基�
 <b>冷热阈值</b>：next10 热≥40% / 冷≤25%；大小球 热≥60% / 冷≤40%（阈值带：蓝=冷区、灰=中性、黄=热区，白线=当前值；仅标概率强度，不是投注信号）。<br>
 <b>场面折算</b>：按“现在累计 ÷ 已踢分钟 × 90”估算踢满全场的数（用比赛时钟，扣中场休息），只是按当前节奏的参照、不是预测。<br>
 档位对照 2025-26 赛季五大联赛整季场均（射门 25.2 / 射正 8.7 / 犯规 23.4 次；犯规按各联赛自己均值分档），仅作描述、不是判定标准；犯规多≠进球少，射门多≠一定进。<br>
+<b>提前预警</b>：60–70′ 且总进球≤2、剩余 λ≥2.0、P(大 3.5)&gt;65% 时提示，阈值未做历史回测、只作提示不改概率。<b>组合参考</b>：凯利公式按模型概率 vs Polymarket 1X2 中间价算示例注额（系统无大小球/让球赔率源），不累计实盘、不构成投注建议。<br>
 模型为独立泊松参考线（回测不优于市场）；本页只读，不构成投注建议。`;
 loadSummary().then(()=>{ tick(); setInterval(tick, 4000); });
 if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('/sw.js').catch(()=>{}); }); }

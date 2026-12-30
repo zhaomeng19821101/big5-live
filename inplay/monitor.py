@@ -55,6 +55,16 @@ try:
 except Exception:  # pragma: no cover
     trend_mod = None
 
+try:
+    import early_warning as ew_mod  # 提前预警（60–70′ 大 3.5）：只做提示、不改概率，失败不影响监控
+except Exception:  # pragma: no cover
+    ew_mod = None
+
+try:
+    import odds_combo as combo_mod  # 多结果组合参考（凯利+方差，研究性对照），失败不影响监控
+except Exception:  # pragma: no cover
+    combo_mod = None
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 CST = timezone(timedelta(hours=8))
@@ -612,6 +622,8 @@ class Runtime:
         self.lock = threading.RLock()
         self.log_path = self.base / "monitor.log"
         self.states = {}
+        self.ew = ew_mod.EarlyWarning() if ew_mod is not None else None
+        self.combo = combo_mod.OddsCombination(500) if combo_mod is not None else None
         for m in (matches if matches is not None else MATCHES):
             d = ensure_dir(self.base / m["key"])
             st = {
@@ -1123,6 +1135,37 @@ def poll_books_once(rt, write=True):
                         "prev_ts": prev_tr["ts"], "prev_minute": prev_tr["minute"],
                     }
                 st["trend_prev"] = cur_tr
+            # 提前预警（60–70′ 大 3.5）：只做提示、不改模型概率；条件见 early_warning.py
+            ew_snap = None
+            if rt.ew is not None and trend_snap:
+                try:
+                    tt0 = trend_snap.get("totals") or {}
+                    rem_lam = tt0.get("rem_lam")
+                    g_now = int(score[0]) + int(score[1])
+                    ev = rt.ew.evaluate(rem_lam, g_now, mmin)
+                    w = None
+                    if ev["triggered"]:
+                        w = rt.ew.analyze_early_warning(
+                            key, rem_lam, trend_snap.get("next10_goal_prob"), g_now, mmin)
+                    ew_snap = dict(ev)
+                    ew_snap["message"] = w["message"] if w else None
+                except Exception:
+                    ew_snap = None
+            # 组合参考（研究性）：赔率=Polymarket 1X2 中间价倒数（公平赔率、不含抽水），
+            # p=本系统模型概率；系统暂无大小球/让球盘口赔率源，覆盖项只有 主胜/平局/客胜。
+            combo_snap = None
+            if rt.combo is not None and p_norm and p_model:
+                try:
+                    names = ("home", "draw", "away")
+                    odds_d = {nm: (1.0 / mid) for nm, mid in zip(names, mids) if mid and mid > 0}
+                    p_d = {nm: float(p) for nm, p in zip(names, p_model) if p is not None}
+                    res = rt.combo.optimize_multi_result(odds_d, p_d)
+                    res["stakes"] = {b: round(v, 2) for b, v in (res.get("stakes") or {}).items()}
+                    res["note"] = ("对照口径：赔率=Polymarket 1X2 中间价倒数（公平赔率、不含抽水），"
+                                   "p=本系统模型概率；预算 500 元仅为示例、不累计实盘；研究性对照，不构成投注建议")
+                    combo_snap = res
+                except Exception:
+                    combo_snap = None
             # 开球前按 0-0 全场 λ（与市场同点对比）
             st["n_polls"] += 1
             record = {
@@ -1136,6 +1179,8 @@ def poll_books_once(rt, write=True):
                 "model": {"p": [round(x, 5) for x in p_model] if p_model else None,
                           "lam": lam, "method": "poisson_score_time@94min"},
                 "trend": trend_snap,
+                "early_warning": ew_snap,
+                "odds_combo": combo_snap,
             }
             st["last_record"] = record
         if write:
@@ -1149,6 +1194,8 @@ def poll_books_once(rt, write=True):
             "market": {"p": record["p_norm"], "outcomes": outcomes},
             "model": record["model"],
             "trend": trend_snap,
+            "early_warning": ew_snap,
+            "odds_combo": combo_snap,
             "stats": (st.get("live") or {}).get("stats"),
             "commentary": (st.get("comm_all") or [])[-12:],
             "live_updated_at": now_iso(st["live_ts"]) if st.get("live_ts") else None,

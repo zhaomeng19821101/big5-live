@@ -65,6 +65,11 @@ try:
 except Exception:  # pragma: no cover
     combo_mod = None
 
+try:
+    import pinnfeed_live as pf_mod  # Pinnacle 实时赔率（PinnFeed 免费档，延迟 30 秒）：市场对照 + 组合参考真实赔率
+except Exception:  # pragma: no cover
+    pf_mod = None
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 CST = timezone(timedelta(hours=8))
@@ -624,6 +629,12 @@ class Runtime:
         self.states = {}
         self.ew = ew_mod.EarlyWarning() if ew_mod is not None else None
         self.combo = combo_mod.OddsCombination(500) if combo_mod is not None else None
+        self.pf = None
+        if pf_mod is not None:
+            try:
+                self.pf = pf_mod.PinnFeedLive(interval=45.0, log=self.log)
+            except Exception:
+                self.pf = None
         for m in (matches if matches is not None else MATCHES):
             d = ensure_dir(self.base / m["key"])
             st = {
@@ -1078,6 +1089,13 @@ def poll_books_once(rt, write=True):
                 results[(key, side)] = None
 
     now = time.time()
+    # Pinnacle 实时赔率（PinnFeed 免费档，30 秒延迟，仅主线）：后台线程拉取、缓存返回，永不阻塞本循环
+    pf_map = {}
+    if getattr(rt, "pf", None) is not None:
+        try:
+            pf_map = rt.pf.snapshot(rt.states, now) or {}
+        except Exception:
+            pf_map = {}
     status_matches = {}
     for key, st in rt.states.items():
         m = st["cfg"]
@@ -1151,18 +1169,47 @@ def poll_books_once(rt, write=True):
                     ew_snap["message"] = w["message"] if w else None
                 except Exception:
                     ew_snap = None
-            # 组合参考（研究性）：赔率=Polymarket 1X2 中间价倒数（公平赔率、不含抽水），
-            # p=本系统模型概率；系统暂无大小球/让球盘口赔率源，覆盖项只有 主胜/平局/客胜。
+            # Pinnacle 实时赔率（PinnFeed）：市场去水概率 vs 模型概率（pp 差），只展示不改概率
+            pinn_snap = pf_map.get(key)
+            if pinn_snap and p_model:
+                try:
+                    pmk = pinn_snap.get("moneyline") or {}
+                    fp = [(pmk.get(s) or {}).get("fair_prob") for s in ("home", "draw", "away")]
+                    if all(x is not None for x in fp):
+                        pinn_snap = dict(pinn_snap)
+                        pinn_snap["vs_model_pp"] = [round(float(p_model[i]) * 100 - fp[i] * 100, 2)
+                                                     for i in range(3)]
+                        pinn_snap["model_p"] = [round(float(p_model[i]) * 100, 2) for i in range(3)]
+                        pinn_snap["fair_p"] = [round(x * 100, 2) for x in fp]
+                except Exception:
+                    pass
+            # 组合参考（研究性）：赔率优先用 Pinnacle 1X2 实盘 decimal 赔率（含抽水，真实可下注口径）；
+            # 拿不到时退回 Polymarket 1X2 中间价倒数（公平赔率、不含抽水）。p=本系统模型概率；
+            # 覆盖项只有 主胜/平局/客胜（免费档仅主线、无大小球 2.5/3.5 两条线的实时报价）。
             combo_snap = None
             if rt.combo is not None and p_norm and p_model:
                 try:
                     names = ("home", "draw", "away")
-                    odds_d = {nm: (1.0 / mid) for nm, mid in zip(names, mids) if mid and mid > 0}
+                    odds_d, odds_src = None, "polymarket_mid"
+                    pmk = (pinn_snap or {}).get("moneyline") or {}
+                    try:
+                        if all((pmk.get(s) or {}).get("price") for s in names):
+                            odds_d = {nm: float(pmk[nm]["price"]) for nm in names}
+                            odds_src = "pinnacle"
+                    except Exception:
+                        odds_d = None
+                    if not odds_d:
+                        odds_d = {nm: (1.0 / mid) for nm, mid in zip(names, mids) if mid and mid > 0}
                     p_d = {nm: float(p) for nm, p in zip(names, p_model) if p is not None}
                     res = rt.combo.optimize_multi_result(odds_d, p_d)
                     res["stakes"] = {b: round(v, 2) for b, v in (res.get("stakes") or {}).items()}
-                    res["note"] = ("对照口径：赔率=Polymarket 1X2 中间价倒数（公平赔率、不含抽水），"
-                                   "p=本系统模型概率；预算 500 元仅为示例、不累计实盘；研究性对照，不构成投注建议")
+                    res["odds_source"] = odds_src
+                    if odds_src == "pinnacle":
+                        res["note"] = ("对照口径：赔率=Pinnacle 1X2 实盘 decimal 赔率（PinnFeed 免费档，延迟 30 秒），"
+                                       "p=本系统模型概率；预算 500 元仅为示例、不累计实盘；研究性对照，不构成投注建议")
+                    else:
+                        res["note"] = ("对照口径：赔率=Polymarket 1X2 中间价倒数（公平赔率、不含抽水），"
+                                       "p=本系统模型概率；预算 500 元仅为示例、不累计实盘；研究性对照，不构成投注建议")
                     combo_snap = res
                 except Exception:
                     combo_snap = None
@@ -1181,6 +1228,7 @@ def poll_books_once(rt, write=True):
                 "trend": trend_snap,
                 "early_warning": ew_snap,
                 "odds_combo": combo_snap,
+                "pinnacle": pinn_snap,
             }
             st["last_record"] = record
         if write:
@@ -1196,6 +1244,7 @@ def poll_books_once(rt, write=True):
             "trend": trend_snap,
             "early_warning": ew_snap,
             "odds_combo": combo_snap,
+            "pinnacle": pinn_snap,
             "stats": (st.get("live") or {}).get("stats"),
             "commentary": (st.get("comm_all") or [])[-12:],
             "live_updated_at": now_iso(st["live_ts"]) if st.get("live_ts") else None,

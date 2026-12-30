@@ -720,6 +720,24 @@ def board_match(tag, st, key, m):
                 d["cev"] = round(float(cb.get("expected_value") or 0.0), 2)
             except Exception:
                 pass
+            if cb.get("odds_source") == "pinnacle":
+                d["cbs"] = "pin"
+    pn = m.get("pinnacle")
+    if isinstance(pn, dict) and pn.get("available"):
+        ml = pn.get("moneyline") or {}
+        try:
+            if all((ml.get(k) or {}).get("fair_prob") is not None for k in ("home", "draw", "away")):
+                d["pf"] = [round(float(ml[k]["fair_prob"]) * 100.0, 1) for k in ("home", "draw", "away")]
+        except Exception:
+            pass
+        tt = pn.get("total") or {}
+        if tt.get("line") is not None:
+            d["ptl"] = tt.get("line")
+            try:
+                if tt.get("over"):
+                    d["pto"] = round(float(tt["over"]["price"]), 2)
+            except Exception:
+                pass
     return d
 
 

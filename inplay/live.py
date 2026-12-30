@@ -275,7 +275,8 @@ function ewComboCard(m){
   }
   if(cb){
     const st=cb.stakes||{};
-    h+=`<div style="margin-top:12px;font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.3px">组合参考（模型概率 vs Polymarket 1X2 中间价 · 示例预算 ${cb.budget!=null?Number(cb.budget).toFixed(0):500} 元）</div>`;
+    const osrc = cb.odds_source==='pinnacle' ? 'Pinnacle 1X2 实盘赔率（延迟 30 秒）' : 'Polymarket 1X2 中间价';
+    h+=`<div style="margin-top:12px;font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.3px">组合参考（模型概率 vs ${osrc} · 示例预算 ${cb.budget!=null?Number(cb.budget).toFixed(0):500} 元）</div>`;
     if(cb.available){
       const parts=Object.keys(st).map(b=>`<span class="chip">${esc(LBL[b]||b)} <b>${Number(st[b]).toFixed(2)} 元</b></span>`).join(' ');
       const ev=Number(cb.expected_value||0);
@@ -287,6 +288,37 @@ function ewComboCard(m){
     }
     h+=`<div style="color:var(--mut);font-size:11px;margin-top:6px;line-height:1.6">${esc(cb.note||'')}</div>`;
   }
+  return h+`</div>`;
+}
+
+/* ---------- Pinnacle 实时赔率对照（PinnFeed 免费档 · 延迟 30 秒 · 仅主线；只展示不改概率） ---------- */
+function pinnacleCard(m){
+  const pn=m.pinnacle; if(!pn||!pn.available) return '';
+  const ml=pn.moneyline||{}, tt=pn.total||{}, sp=pn.spread||{};
+  const pc=v=>v==null?'—':(Number(v)*100).toFixed(1)+'%';
+  const pr=v=>v==null?'—':Number(v).toFixed(2);
+  const sgn=v=>v==null?'—':((v>=0?'+':'')+Number(v).toFixed(1));
+  const KS=['home','draw','away'], LBL={home:'主胜',draw:'平局',away:'客胜'};
+  const mp=pn.model_p||[], fp=pn.fair_p||[], vs=pn.vs_model_pp||[];
+  let h=`<div class="card"><h2>Pinnacle 实时赔率 <small>PinnFeed 免费档 · 延迟 30 秒 · 仅主线 · 只作市场对照（模型 vs 市场），不改模型概率</small></h2>`;
+  if(ml.home && ml.draw && ml.away){
+    h+=`<div class="trend" style="grid-template-columns:repeat(3,1fr)">`+KS.map((k,i)=>{
+      const o=ml[k]||{};
+      return `<div class="tk"><div class="k">${LBL[k]} · 市场去水</div><div class="v">${pc(o.fair_prob)}</div>
+        <div style="color:var(--mut);font-size:11.5px">赔率 ${pr(o.price)} · 去水价 ${pr(o.fair)}${mp[i]!=null?` · 模型 ${Number(mp[i]).toFixed(1)}%`:''}${vs[i]!=null?`（${sgn(vs[i])}pp）`:''}</div></div>`;
+    }).join('')+`</div>`;
+  } else {
+    h+=`<div class="warnbox">已配对到 Pinnacle 事件，但本快照无 1X2 主线（可能已封盘/中场）。</div>`;
+  }
+  const bits=[];
+  if(tt.over && tt.under) bits.push(`大小球主线 <b style="color:var(--tx)">${tt.line}</b>：大 ${pr(tt.over.price)} / 小 ${pr(tt.under.price)}（去水 大 ${pc(tt.over.fair_prob)}）`);
+  if(sp.home && sp.away){
+    const hp=sp.home.points, ap=sp.away.points;
+    bits.push(`让球主线：主 ${hp>0?'+':''}${hp} @ ${pr(sp.home.price)} / 客 ${ap>0?'+':''}${ap} @ ${pr(sp.away.price)}（去水 主 ${pc(sp.home.fair_prob)}）`);
+  }
+  if(ml.margin!=null) bits.push(`1X2 抽水 ${(ml.margin*100).toFixed(2)}%`);
+  if(bits.length) h+=`<div style="color:var(--mut);font-size:12px;margin-top:8px;line-height:1.7">${bits.join('　｜　')}</div>`;
+  h+=`<div style="color:var(--mut);font-size:11px;margin-top:5px">数据：pinnfeed.io（Pinnacle）· 抓取 ${esc(pn.fetched_at||'—')} CST · 免费档延迟 ${pn.delay_s||30} 秒；仅主线（无 2.5/3.5 双线报价）。±pp = 模型概率 − 市场去水概率。</div>`;
   return h+`</div>`;
 }
 
@@ -349,6 +381,7 @@ function render(){
     <div style="color:var(--mut);font-size:11.5px;margin-top:5px">阈值带：蓝=偏冷区 · 灰=中性区 · 黄=偏热区，白线=当前值。大 1.5 常年高于 60% 热线上，该线区分度弱，重点看大 2.5 与 next10。</div>`}
   </div>
 
+  ${pinnacleCard(m)}
   ${ewComboCard(m)}
 
   <div class="cols">
@@ -459,7 +492,7 @@ $('foot').innerHTML = `趋势概率：未来 10 分钟进球 = 512 场历史基�
 <b>冷热阈值</b>：next10 热≥40% / 冷≤25%；大小球 热≥60% / 冷≤40%（阈值带：蓝=冷区、灰=中性、黄=热区，白线=当前值；仅标概率强度，不是投注信号）。<br>
 <b>场面折算</b>：按“现在累计 ÷ 已踢分钟 × 90”估算踢满全场的数（用比赛时钟，扣中场休息），只是按当前节奏的参照、不是预测。<br>
 档位对照 2025-26 赛季五大联赛整季场均（射门 25.2 / 射正 8.7 / 犯规 23.4 次；犯规按各联赛自己均值分档），仅作描述、不是判定标准；犯规多≠进球少，射门多≠一定进。<br>
-<b>提前预警</b>：60–70′ 且总进球≤2、剩余 λ≥2.0、P(大 3.5)&gt;65% 时提示，阈值未做历史回测、只作提示不改概率。<b>组合参考</b>：凯利公式按模型概率 vs Polymarket 1X2 中间价算示例注额（系统无大小球/让球赔率源），不累计实盘、不构成投注建议。<br>
+<b>提前预警</b>：60–70′ 且总进球≤2、剩余 λ≥2.0、P(大 3.5)&gt;65% 时提示，阈值未做历史回测、只作提示不改概率。<b>组合参考</b>：凯利公式按模型概率 vs 盘口 1X2 赔率（有 Pinnacle 实盘赔率时优先用它，拿不到退回 Polymarket 中间价）算示例注额，不累计实盘、不构成投注建议。<b>Pinnacle 实时赔率</b>：PinnFeed 免费档（REST、延迟 30 秒、仅主线）；只作市场对照，不改模型概率。<br>
 模型为独立泊松参考线（回测不优于市场）；本页只读，不构成投注建议。`;
 loadSummary().then(()=>{ tick(); setInterval(tick, 4000); });
 if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('/sw.js').catch(()=>{}); }); }

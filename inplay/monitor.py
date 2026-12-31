@@ -83,6 +83,15 @@ PROD_PAYLOAD = Path(r"C:/Users/Administrator/WorkBuddy/2026-09-15-10-49-02/big5-
 
 # 时间单位：赛前 λ 是「整场 94 分钟」的期望进球；滚球按剩余有效时间比例缩放。
 TOTAL_MIN = 94.0
+
+# ── 红牌项（2026-12-31 上线）：红牌后剩余 λ 乘数 ──
+# 估计：B 集 500 场干净历史（inplay/hist，2026-09-20~12-20）中 91 场 97 张红牌、红牌后 16 球（红牌方）/84 球（对手）
+#   经「非红牌场次同分钟窗口 实际/期望」基线校准后：红牌方 α=0.355（95% CI 0.20–0.52）、对手 β=1.671（1.37–2.01）
+#   取整 α=0.35、β=1.67。验证：红牌后 2346 分钟点 Brier 0.2527→0.1948（按场 cluster bootstrap CI [-0.100,-0.015]）；
+#   两折交叉：前半季拟合→后半季 Brier -0.081；固定 0.35/1.67 两折分别 -0.002 / -0.105。估计与验证脚本见 workspace
+#   _redcard_fit.py / _redcard_validate.py / _redcard_cv.py。
+RED_CARD_TEAM_MULT = 0.35
+RED_CARD_OPP_MULT = 1.67
 BOOK_INTERVAL = 10.0
 ESPN_INTERVAL = 12.0
 PLAYS_INTERVAL = 180.0
@@ -346,6 +355,68 @@ def atomic_write_json(path, obj):
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
     os.replace(tmp, path)
+
+
+def team_side(name, home_title, away_title):
+    """ESPN 事件队名 → 'H' / 'A' / None（复用 team_overlap；兜底子串）。"""
+    nm = name or ""
+    if not nm:
+        return None
+    sh = team_overlap(nm, home_title or "")
+    sa = team_overlap(nm, away_title or "")
+    if max(sh, sa) >= 0.5:
+        return "H" if sh >= sa else "A"
+    nh = norm_name(nm).strip()
+    hh = norm_name(home_title or "").strip()
+    aa = norm_name(away_title or "").strip()
+    if nh and hh and (nh in hh or hh in nh):
+        return "H"
+    if nh and aa and (nh in aa or aa in nh):
+        return "A"
+    return None
+
+
+def red_card_counts(events, home_title, away_title, minute=None):
+    """已发生的红牌张数 (主队, 客队)；minute 给定时只统计已到分钟的（clock 秒或 em 分钟）。"""
+    rh = ra = 0
+    for e in events or []:
+        if not e.get("red"):
+            continue
+        tmin = None
+        if e.get("clock") is not None:
+            try:
+                tmin = float(e["clock"]) / 60.0
+            except Exception:
+                tmin = None
+        elif e.get("em") is not None:
+            try:
+                tmin = float(e["em"])
+            except Exception:
+                tmin = None
+        if minute is not None and tmin is not None and tmin > float(minute) + 1.0:
+            continue
+        side = team_side(e.get("team"), home_title, away_title)
+        if side is None:
+            m2 = re.search(r"\(([^)]+)\)", e.get("text") or "")
+            if m2:
+                side = team_side(m2.group(1), home_title, away_title)
+        if side == "H":
+            rh += 1
+        elif side == "A":
+            ra += 1
+    return rh, ra
+
+
+def red_card_lambdas(lam_h, lam_a, red_home, red_away):
+    """红牌后剩余 λ：红牌方 ×α、对手 ×β；双方都有红牌时两边同乘 α×β（近似）。"""
+    if not red_home and not red_away:
+        return lam_h, lam_a
+    a, b = RED_CARD_TEAM_MULT, RED_CARD_OPP_MULT
+    if red_home and red_away:
+        return lam_h * a * b, lam_a * a * b
+    if red_home:
+        return lam_h * a, lam_a * b
+    return lam_h * b, lam_a * a
 
 
 # ────────────────────────────── 泊松结构模型 ──────────────────────────────
@@ -1130,12 +1201,27 @@ def poll_books_once(rt, write=True):
             score = list(snap["score"])
             finished = snap["state"] == "post"
             mmin = snap["minute"] if snap["state"] in ("in", "post") else 0.0
-            p_model = inplay_probs(lam[0], lam[1], score[0], score[1], mmin, finished=finished) if lam else None
+            # 红牌项：ESPN 红牌事件 → 剩余 λ 乘数（红牌方 ×α、对手 ×β），只影响滚球/终场
+            red_h = red_a = 0
+            lam_eff = lam
+            if lam and snap["state"] in ("in", "post"):
+                try:
+                    with rt.lock:
+                        ev_list = list(st["events"].values())
+                    red_h, red_a = red_card_counts(ev_list, meta.get("home_title") or m.get("home") or "",
+                                                   meta.get("away_title") or m.get("away") or "", mmin)
+                    if red_h or red_a:
+                        eh, ea = red_card_lambdas(lam[0], lam[1], red_h, red_a)
+                        lam_eff = [eh, ea, lam[2] if len(lam) > 2 else None]
+                except Exception:
+                    red_h = red_a = 0
+                    lam_eff = lam
+            p_model = inplay_probs(lam_eff[0], lam_eff[1], score[0], score[1], mmin, finished=finished) if lam_eff else None
             phase = snap["phase"]
             # 趋势提示（仅滚球中）：未来 10 分钟进球概率 + 大小球概率
             trend_snap = None
             if trend_mod is not None and snap["state"] == "in" and mmin <= 88:
-                trend_snap = trend_mod.snapshot("in", mmin, score, lam)
+                trend_snap = trend_mod.snapshot("in", mmin, score, lam_eff)
             if trend_snap:
                 tt = trend_snap.get("totals") or {}
                 prev_tr = st.get("trend_prev")
@@ -1224,7 +1310,8 @@ def poll_books_once(rt, write=True):
                 "p_mid": [round(x, 5) if x is not None else None for x in mids],
                 "p_norm": [round(x, 5) for x in p_norm] if p_norm else None,
                 "model": {"p": [round(x, 5) for x in p_model] if p_model else None,
-                          "lam": lam, "method": "poisson_score_time@94min"},
+                          "lam": lam, "lam_eff": lam_eff, "red": {"home": red_h, "away": red_a},
+                          "method": "poisson_score_time@94min+red_card_mult"},
                 "trend": trend_snap,
                 "early_warning": ew_snap,
                 "odds_combo": combo_snap,
@@ -1241,6 +1328,7 @@ def poll_books_once(rt, write=True):
             "minute": snap["minute"], "score": score, "detail": snap["detail"],
             "market": {"p": record["p_norm"], "outcomes": outcomes},
             "model": record["model"],
+            "red": {"home": red_h, "away": red_a},
             "trend": trend_snap,
             "early_warning": ew_snap,
             "odds_combo": combo_snap,

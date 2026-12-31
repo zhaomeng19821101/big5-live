@@ -365,6 +365,7 @@ function render(){
         <div class="s">模型 ${pct(mp&&mp[2],1)}</div><div class="bar" style="width:${p?p[2]*100:0}%"></div></div>
     </div>
     <div style="color:var(--mut);font-size:12px;margin-top:8px">${pm?`赛前市场 ${pct(pm.p_market&&pm.p_market[0],1)} / ${pct(pm.p_market&&pm.p_market[1],1)} / ${pct(pm.p_market&&pm.p_market[2],1)}${pm.p_prod_ref?` · 生产参考 ${pct(pm.p_prod_ref[0],1)} / ${pct(pm.p_prod_ref[1],1)} / ${pct(pm.p_prod_ref[2],1)}`:''}`:'概率为三向盘口中间价归一化；模型为独立泊松（仅参考）'}</div>
+    ${m.red&&(m.red.home||m.red.away)?`<div style="color:var(--warn);font-size:12px;margin-top:5px">红牌已计入模型：${m.red.home?`主队 ${m.red.home} 张 `:''}${m.red.away?`客队 ${m.red.away} 张`:''}（红牌方剩余 λ×0.35、对手×1.67，B 集 500 场历史估计；概率已按少打一人调整）</div>`:''}
   </div>
 
   <div class="card">
